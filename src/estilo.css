@@ -1,3 +1,8 @@
+/* Registrar os tons como cor deixa o navegador animar a pintura de um azulejo. */
+@property --t-azul { syntax: "<color>"; inherits: true; initial-value: #1a3a8f }
+@property --t-branco { syntax: "<color>"; inherits: true; initial-value: #fff }
+@property --t-claro { syntax: "<color>"; inherits: true; initial-value: #bccbe8 }
+@property --t-grafite { syntax: "<color>"; inherits: true; initial-value: #14171f }
 :root {
   color-scheme: light dark;
   --fundo: light-dark(#fff, #0c1430);
@@ -48,13 +53,18 @@ button, select, input { font: inherit; color: inherit }
 .logo { display: block; flex: none; width: 48px; aspect-ratio: 1; background: #fff center / cover no-repeat; border: 1px solid var(--linha) }
 .logo.grande { width: 76px }
 
+/* azulejo que pode estar cru (só o desenho, sem tinta) ou pintado */
+.az { display: block; transition: --t-azul .5s, --t-branco .5s, --t-claro .5s, --t-grafite .5s }
+.az.cru { --t-azul: light-dark(#b7c5e6, #2b3a70); --t-branco: light-dark(#e6ecf8, #17224c); --t-claro: light-dark(#d0dbf1, #202d5e); --t-grafite: light-dark(#a0b2da, #364888) }
+code { padding: .12em .36em; border-radius: 2px; background: var(--leve); font: .92em/1.5 ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace; overflow-wrap: anywhere }
+
 /* topo */
 .topo { display: flex; align-items: center; gap: 8px 30px; min-height: 72px }
 .marca { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; font-size: 1.15rem; font-stretch: 112%; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap }
 .marca span { display: grid; grid-template-columns: 14px 14px }
 .marca:hover .peca { rotate: calc((var(--g) + 2) * 90deg) }
 .topo nav { display: flex; gap: 28px }
-.topo nav a { padding: 11px 0; text-decoration: none; font-weight: 500 }
+.topo nav a { padding: 11px 0; white-space: nowrap; text-decoration: none; font-weight: 500 }
 .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px }
 .guardados { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--tinta); border-radius: 2px; background: none; font-weight: 600; cursor: pointer; white-space: nowrap }
 .guardados:hover { background: var(--tinta); color: var(--fundo) }
@@ -76,26 +86,55 @@ button, select, input { font: inherit; color: inherit }
 .legenda b { font-size: 1.15rem; font-weight: 600 }
 .legenda p { color: var(--tinta2) }
 
-/* o que parar de pagar: cada nome é um botão que se risca */
+/* o que parar de pagar: cada programa é um azulejo cru, que vira e aparece pintado */
 .trocar { margin-top: 24px; padding-block: clamp(48px, 6vw, 88px); background: var(--noite); color: #fff }
 .trocar :focus-visible { outline-color: #fff }
-.trocar h1 { font-size: clamp(2rem, 4vw, 3.2rem) }
-.trocar h1 + p, .trocar h2 + p { margin-top: 14px; font-size: 1.1rem; color: #b6bed0 }
-.riscos { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 28px); margin: clamp(24px, 3vw, 40px) 0 0 -6px }
-.riscos button { min-height: 48px; padding: 0 6px; border: 0; background: none; font-size: clamp(1.25rem, 2.5vw, 2rem); font-stretch: 112%; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; cursor: pointer; transition: color .3s }
-.riscos span { position: relative; display: inline-block }
-.riscos span::after { content: ""; position: absolute; inset: 54% -4px auto; height: 3px; background: #9db8f5; scale: 0 1; transform-origin: left; transition: scale .4s var(--suave) }
-.riscos button:hover span::after { scale: .18 1 }
-.riscos button[aria-pressed=true] { color: #98a2b8 }
-.riscos button[aria-pressed=true] span::after { scale: 1 }
-.saldo { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 0 26px; align-items: center; margin: 28px -8px 0; padding: 8px; background: var(--noite) }
-.saldo a { margin-right: auto; padding-block: 10px; font-size: 1.1rem; font-weight: 600; text-decoration: none }
+.trocar .miolo { display: grid; grid-template: auto auto 1fr / minmax(0, 5fr) minmax(0, 9fr); gap: 0 clamp(32px, 5vw, 76px) }
+.trocar .miolo > * { grid-column: 1 }
+.trocar header :is(h1, h2) { font-size: clamp(2.1rem, 3.7vw, 3.2rem) }
+.trocar header p { max-width: 26em; margin-top: 16px; font-size: 1.1rem; color: #b6bed0 }
+.trocar .miolo > .parede { grid-area: 1 / 2 / span 3; align-self: start }
+@media (min-height: 640px) { .trocar .miolo > .curta { position: sticky; top: 24px } }
+.parede > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px }
+.parede.curta > div > :nth-child(n + 25) { display: none }
+.parede .salvar { margin-top: 12px; color: #fff; text-decoration-color: #565c6a }
+/* o nome acompanha a largura do azulejo, para caber sempre */
+.virar { container-type: inline-size; position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; color: #fff; text-align: left; perspective: 640px; cursor: pointer }
+.virar:is(:hover, :focus-visible, [aria-pressed=true]) { z-index: 1 }
+.virar > span { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--suave) }
+.virar[aria-pressed=true] > span, .verso { transform: rotate3d(1, 1, 0, 180deg) }
+.face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden }
+.face.cru { --t-azul: #2a3346; --t-branco: #191e29; --t-claro: #212837; --t-grafite: #343e54 }
+.virar:hover .face.cru { --t-azul: #24479f; --t-branco: #172a5c; --t-claro: #1d3775; --t-grafite: #2f56b8 }
+.face > b { position: absolute; inset: auto 0 0; padding: 10px clamp(8px, 10cqi - 4px, 14px); font-size: clamp(.72rem, 11.5cqi, 1.1rem); font-weight: 600; line-height: 1.2; letter-spacing: -.01em }
+.verso { --t-azul: #2450c4; --t-branco: #f4f6fb; --t-claro: #a9bfec; --t-grafite: #10286b }
+.verso > span { position: absolute; inset: auto 0 0; display: grid; padding: 6px clamp(8px, 10cqi - 4px, 14px) 8px; background: #0b0e15; line-height: 1.18 }
+.verso s { overflow: hidden; color: #98a2b8; font-size: clamp(.72rem, 9.5cqi, .9rem); text-decoration-color: #9db8f5; white-space: nowrap; text-overflow: ellipsis }
+.verso b { font-size: clamp(.72rem, 11.5cqi, 1.1rem); font-weight: 600 }
+.espiar .virar > span { animation: espiar 1.5s calc(var(--d) * 70ms) cubic-bezier(.5, 0, .3, 1) backwards }
+@keyframes espiar { 45%, 60% { transform: rotate3d(1, 1, 0, 180deg) } to { transform: rotate3d(1, 1, 0, 360deg) } }
+.saldo { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; margin-top: 30px }
+.saldo p { flex: 1 0 100%; font-size: 1.1rem; font-weight: 600 }
+.saldo a { text-decoration: none }
+.saldo span { position: absolute; clip-path: inset(50%) }
 .saldo .salvar { color: #fff; text-decoration-color: #565c6a }
-.saldo .salvar:hover { text-decoration-color: #9db8f5 }
-.trocar .brancas { margin-top: 12px }
-.brancas .velho { animation: none }
-.brancas .cuidado { padding-top: 12px; border-top: 1px solid #d9dce2; font-size: .95rem }
-.ressalva { margin-top: 20px; color: #b6bed0; font-size: .95rem }
+.trocar .salvar:hover { text-decoration-color: #9db8f5 }
+.trocas { margin-top: 8px }
+.trocas ol { margin: 0; padding: 0; list-style: none }
+.trocas li { padding: 13px 0; border-top: 1px solid #2a3346; font-size: 1.05rem }
+.trocas s { margin-right: 10px; color: #98a2b8; text-decoration-color: #9db8f5; text-decoration-thickness: 2px }
+.trocas a { font-weight: 600; text-decoration: none }
+.trocas a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+.trocas .recente { padding: 18px 0 24px }
+.recente div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; margin-top: 8px }
+.recente div + div { margin-top: 24px }
+.recente .logo { width: 40px; border: 0 }
+.recente h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-stretch: 112%; line-height: 1.1; letter-spacing: -.02em }
+.recente div p { grid-column: 1 / -1 }
+.recente .menor, #ressalva { color: #b6bed0 }
+#ressalva { padding-top: 14px; border-top: 1px solid #2a3346; font-size: .95rem }
+.nova > * { animation: chegar .5s .25s var(--suave) backwards }
+@keyframes chegar { from { opacity: 0; transform: translateX(28px) } }
 .todas { padding-top: clamp(48px, 6vw, 80px) }
 .todas dl { margin-top: 24px }
 .todas dl > div { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 4px 32px; padding: 14px 0; border-top: 1px solid var(--linha) }
@@ -131,16 +170,17 @@ button, select, input { font: inherit; color: inherit }
 .frase label { white-space: nowrap }
 .frase select { appearance: none; field-sizing: content; min-height: 44px; max-width: 100%; padding: 0 1em .04em 0; border: 0; border-bottom: 2px solid #fff; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") right .1em center / .46em no-repeat; color: #fff; font: inherit; font-weight: 600; letter-spacing: inherit; cursor: pointer; text-overflow: ellipsis }
 .frase option { font-size: 1rem; color: #14171f; background: #fff }
-.brancas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 44px }
-.brancas li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-content: start; padding: 24px; background: #fff; color: #14171f; animation: surgir .45s var(--suave) backwards; animation-delay: calc(var(--i) * 80ms) }
+.sugestoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); margin-top: 52px }
+.sugestoes li { position: relative; animation: surgir .45s var(--suave) backwards; animation-delay: calc(var(--i) * 80ms) }
 @keyframes surgir { from { opacity: 0; clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
-.brancas h3 { align-self: center; font-size: 1.25rem }
-.brancas h3 a { text-decoration: none }
-.brancas h3 a::after, .subida h3 a::after, .linha h3 a::after { content: ""; position: absolute; inset: 0 }
-.brancas li:hover h3 a, .subida li:hover h3 a, .linha:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
-.brancas p { grid-column: 1 / -1; margin-top: 14px }
-.brancas .menor { margin-top: 6px; color: #565c6a }
-.brancas .logo { border-color: #d9dce2 }
+.sugestoes .par { display: grid; grid-template-columns: repeat(3, 72px); --t-azul: #0f2768; --t-grafite: #0b0e15 }
+.sugestoes .logo { width: 72px; border: 0; background-size: 68%; background-repeat: no-repeat }
+.sugestoes h3 { margin-top: 20px; font-size: 1.5rem; font-stretch: 112%; letter-spacing: -.01em }
+.sugestoes h3 a { text-decoration: none }
+.sugestoes h3 a::after, .subida h3 a::after, .linha h3 a::after { content: ""; position: absolute; inset: 0 }
+.sugestoes li:hover h3 a, .subida li:hover h3 a, .linha:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+.sugestoes p { margin-top: 8px }
+.sugestoes .menor { color: #c9d5f2 }
 
 /* em alta */
 .alta { padding-block: clamp(56px, 7vw, 100px) }
@@ -151,6 +191,116 @@ button, select, input { font: inherit; color: inherit }
 .barra { display: grid; gap: 6px; font-size: .95rem; font-weight: 600 }
 .barra i { display: block; height: 10px; width: calc(var(--v) * 1%); background: var(--azul) }
 .mais { margin-top: 18px }
+
+/* iniciantes: chamada na página inicial e o guia */
+.iniciantes { padding-block: clamp(48px, 6vw, 84px); background: var(--leve) }
+.iniciantes header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: end }
+.iniciantes header p { max-width: 38em; text-wrap: pretty; grid-column: 1; color: var(--tinta2); font-size: 1.1rem }
+.iniciantes header .botao { grid-area: 1 / 2 / span 2 }
+.trilhas { display: grid; grid-template-columns: repeat(var(--total), minmax(0, 1fr)); gap: 0 1px; margin: 36px 0 0; padding: 0; list-style: none }
+.trilhas li { position: relative; grid-column: span var(--n) }
+.fieira { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1px; margin-bottom: 16px }
+.trilhas :is(h2, h3) { padding-right: 14px; font-size: 1.15rem; font-stretch: 100%; font-weight: 600; line-height: 1.3; letter-spacing: 0 }
+.trilhas a { text-decoration: none }
+.trilhas a::after { content: ""; position: absolute; inset: 0 }
+.trilhas li:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+.trilhas li:is(:hover, :focus-within) .az.cru { --t-azul: light-dark(#1a3a8f, #3a62c9); --t-branco: light-dark(#fff, #e9edf6); --t-claro: light-dark(#bccbe8, #93acdf); --t-grafite: light-dark(#14171f, #060a18) }
+.fieira .az:nth-child(2) { transition-delay: 60ms } .fieira .az:nth-child(3) { transition-delay: .12s } .fieira .az:nth-child(4) { transition-delay: .18s } .fieira .az:nth-child(5) { transition-delay: .24s } .fieira .az:nth-child(6) { transition-delay: .3s }
+.trilhas p { padding-right: 18px; color: var(--tinta2) }
+
+.guia { padding-top: clamp(20px, 3vw, 44px) }
+.abre-guia h1 { font-size: clamp(2.3rem, 5vw, 4rem) }
+.abre-guia p { max-width: 40em; margin-top: 16px; color: var(--tinta2); font-size: 1.15rem }
+.corpo-guia { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 72px; margin-top: 64px }
+.indice { position: sticky; top: 24px; align-self: start; max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: thin; padding: 4px }
+.indice > p:first-child { margin-bottom: 8px; font-weight: 600 }
+.indice ol { margin: 0; padding: 0; list-style: none }
+.indice a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 40px; padding: 4px 0; font-size: .95rem; line-height: 1.3; text-decoration: none }
+.indice a:hover { color: var(--azul) }
+.indice a[aria-current] { color: var(--azul); font-weight: 700 }
+.indice .fora a { display: inline-flex }
+.indice .fora { display: flex; gap: 20px; margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--linha) }
+.trilha + .trilha, .erros, .palavras { margin-top: 88px }
+.passo { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 28px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--linha); scroll-margin-top: 20px }
+.passo > div > p, .passo .fazer, .nota, .erros p { max-width: 68ch }
+.passo h3 { font-size: 1.5rem; font-stretch: 108%; letter-spacing: -.01em; line-height: 1.2 }
+.passo h3 + p { margin-top: 10px; font-size: 1.08rem }
+.passo a:not(.botao), .erros a { text-decoration-color: var(--azul); text-underline-offset: 4px }
+.fazer { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: fazer var(--de) }
+.fazer li { position: relative; padding: 0 0 12px 38px; counter-increment: fazer }
+.fazer li::before { content: counter(fazer); position: absolute; left: 0; top: 0; width: 24px; color: var(--azul); font-weight: 700; font-variant-numeric: lining-nums }
+.nota { margin-top: 18px; padding: 16px 20px 18px; background: var(--leve) }
+.nota code { background: var(--fundo) }
+.nota h4, .lugares h4 { margin: 0; font-size: 1rem; font-weight: 600 }
+.nota p { margin-top: 2px; color: var(--tinta2) }
+.comandos { display: grid; gap: 18px; margin-top: 20px }
+.comandos dt, .codigo { display: flex; align-items: flex-start; gap: 12px; background: var(--noite); color: #fff }
+.comandos dt code, .codigo pre { flex: 1; margin: 0; padding: 11px 0 11px 16px }
+.comandos code, .codigo code { background: none; padding-inline: 0; font-size: .95rem }
+.comandos dt code { padding-left: 16px }
+.comandos dd { margin-top: 6px }
+.codigo { max-width: 68ch; margin: 6px 0 18px }
+.codigo pre { overflow-x: auto; white-space: pre }
+.codigo code { overflow-wrap: normal }
+.copiar { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: none; color: #b9c8ee; font-size: .9rem; font-weight: 600; cursor: pointer }
+.copiar:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px }
+:is(.comandos, .codigo, .treino) :focus-visible { outline-color: #9db8f5; outline-offset: -2px }
+.feito { min-height: 44px; margin-top: 22px; padding: 0 18px; border: 1px solid var(--tinta); border-radius: 2px; background: none; font-weight: 600; cursor: pointer; transition: background .2s, color .2s }
+.feito:hover { background: var(--tinta); color: var(--fundo) }
+.feito[aria-pressed=true] { border-color: var(--campo); background: var(--campo); color: #fff }
+details { max-width: 68ch; border-top: 1px solid var(--linha) }
+details:last-of-type { border-bottom: 1px solid var(--linha) }
+.passo details { margin-top: 24px }
+summary { padding: 14px 0; font-weight: 600; cursor: pointer }
+summary::marker { color: var(--azul) }
+details[open] { padding-bottom: 20px }
+.erros > p { margin: 12px 0 22px; color: var(--tinta2) }
+.palavras dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; margin-top: 24px }
+.palavras dt { font-weight: 600 }
+.palavras dd { color: var(--tinta2) }
+.abas { display: flex; gap: 24px; margin-top: 20px; border-bottom: 1px solid var(--linha) }
+.abas button { min-height: 44px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 3px solid #0000; background: none; font-weight: 600; cursor: pointer }
+.abas button[aria-pressed=true] { border-color: var(--azul); color: var(--azul) }
+
+/* desenho da página de um projeto: cada parte é um botão */
+.mapa { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px 36px; align-items: center; margin-top: 22px }
+.tela-repo { display: grid; grid-template: "nome nome estrelas" 48px "issues issues issues" 44px "arquivos arquivos licenca" 74px "readme readme releases" 130px / 1fr 1fr 1fr; gap: 6px }
+.tela-repo button { display: flex; padding: 9px 12px; border: 0; background: var(--leve); font-size: .95rem; font-weight: 600; text-align: left; cursor: pointer; transition: background .2s, color .2s }
+.tela-repo button { flex-direction: column; gap: 9px }
+.tela-repo :is(.m-arquivos, .m-readme, .m-releases)::after { content: ""; flex: 1; width: 82%; opacity: .16; background: repeating-linear-gradient(currentColor 0 5px, #0000 0 14px) }
+.tela-repo .m-releases::after { width: 60% }
+.tela-repo button:hover { background: var(--t-claro); color: #14171f }
+.tela-repo button[aria-pressed=true] { background: var(--campo); color: #fff }
+.m-nome { grid-area: nome } .m-estrelas { grid-area: estrelas } .m-issues { grid-area: issues } .m-arquivos { grid-area: arquivos } .m-licenca { grid-area: licenca } .m-readme { grid-area: readme } .m-releases { grid-area: releases }
+.conta-parte { font-size: 1.1rem }
+.conta-parte b { display: block; margin-bottom: 4px; font-size: 1.3rem; font-weight: 600 }
+
+/* treino do Git */
+.treino { margin-top: 24px; background: var(--noite); color: #fff }
+.lugares { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.lugares > div { min-height: 214px; padding: 16px }
+.lugares > div + div { border-left: 1px solid #2a3346 }
+.lugares p { color: #98a2b8; font-size: .85rem; line-height: 1.35 }
+.lugares ul { display: grid; gap: 8px; margin-top: 14px }
+.lugares li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere }
+.treino .az { --t-azul: #3a62c9; --t-branco: #e9edf6 }
+.treino .az.cru { --t-azul: #4a556d; --t-branco: #232a39 }
+.dica { padding: 14px 16px; border-top: 1px solid #2a3346; font-weight: 600 }
+.treino code { background: #232a39 }
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px }
+.atalhos button { min-height: 44px; padding: 0 14px; border: 1px solid #4a556d; border-radius: 2px; background: none; color: #fff; font: .9rem/1.3 ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace; cursor: pointer; transition: background .2s }
+.atalhos button:hover { background: #2a3346 }
+.atalhos .agora { border-color: #3a62c9; background: #3a62c9 }
+.atalhos .mudar { font: 600 .9rem/1.3 "Mona Sans", "Segoe UI", system-ui, sans-serif; border-color: #0000; text-decoration: underline; text-underline-offset: 5px }
+.terminal { border-top: 1px solid #2a3346; background: #0b0e15; font: .9rem/1.5 ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace }
+.saida { max-height: 300px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a556d #0000 }
+.saida > div { padding: 12px 16px 0 }
+.saida pre { margin: 4px 0 0; color: #b6bed0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere }
+.saida .traducao { margin-top: 4px; color: #9db8f5; font-family: "Mona Sans", "Segoe UI", system-ui, sans-serif }
+.terminal label { display: flex; gap: 10px; align-items: center; padding: 6px 16px }
+.terminal input { flex: 1; min-height: 44px; border: 0; background: none; color: #fff; font: inherit; outline: 0 }
+.terminal input::placeholder { color: #98a2b8; opacity: 1 }
+.terminal label:focus-within { box-shadow: inset 0 0 0 2px #9db8f5 }
 
 /* catálogo */
 .catalogo { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 0 64px; padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--linha) }
@@ -232,18 +382,32 @@ dialog::backdrop { background: #060a18a6; animation: escurecer .42s }
 .rodape h2 { font-size: 1.4rem; margin-bottom: 8px }
 .rodape h3 { margin-bottom: 8px }
 
+@media (max-width: 1180px) {
+  .trocar .miolo { display: block }
+  .trocar .miolo > .parede { position: static; margin-top: 28px }
+  .saldo { position: sticky; bottom: 0; z-index: 3; margin: 20px -8px 0; padding: 8px; background: var(--noite) }
+  .saldo p { display: flex; gap: 14px; justify-content: space-between; padding-top: 6px; font-size: 1rem }
+  .saldo span { position: static; clip-path: none; color: #b6bed0; font-weight: 500; text-align: right }
+}
 @media (max-width: 1080px) {
   .linha { grid-template-columns: 48px minmax(0, 1fr) 6.2em 4em }
   .linha .nivel { grid-column: 2; grid-row: 2 }
   .catalogo { gap: 0 40px; grid-template-columns: 220px minmax(0, 1fr) }
 }
 @media (max-width: 860px) {
+  .topo { gap: 8px 20px }
+  .topo nav { gap: 18px }
   html { scroll-padding-top: 132px }
   .abertura { display: flex; flex-direction: column; padding-left: 0 }
   .fala { padding: 20px clamp(16px, 4vw, 48px) 32px }
   .muro { align-self: stretch }
   .legenda { padding: 14px clamp(16px, 4vw, 48px); min-height: 100px }
   .trocar { margin-top: 0 }
+  .trilhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px }
+  .trilhas li { grid-column: auto }
+  .fieira { grid-template-columns: repeat(var(--n), 40px) }
+  .corpo-guia { display: block; margin-top: 48px }
+  .indice { display: none }
   .grade-kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 28px }
   .alta .miolo { grid-template-columns: minmax(0, 1fr) }
   .catalogo { display: block; border: 0; padding-top: 0 }
@@ -256,12 +420,21 @@ dialog::backdrop { background: #060a18a6; animation: escurecer .42s }
   .areas a[aria-current] { border-color: var(--azul) }
   #catalogo-lista { padding-top: 32px }
 }
-@media (max-width: 640px) {
+@media (max-width: 780px) {
   .topo nav { display: none }
-  .brancas, .grade-kits, .rodape .miolo { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 640px) {
+  .sugestoes, .grade-kits, .rodape .miolo, .palavras dl, .mapa, .trilhas, .iniciantes header { grid-template-columns: minmax(0, 1fr) }
   .todas dl > div { grid-template-columns: minmax(0, 1fr) }
-  .saldo { gap: 0 20px }
-  .saldo a { flex: 1 0 100%; padding-block: 8px 0 }
+  .parede > div { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .iniciantes header .botao { grid-area: auto; justify-self: start; margin-top: 12px }
+  .passo { grid-template-columns: 36px minmax(0, 1fr); gap: 0 16px }
+  .passo > div > :not(h3, .az), .passo > div > h3 + p { margin-left: -52px }
+  .passo h3 { min-height: 36px }
+  .lugares { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .lugares > div { min-height: 150px; padding: 14px }
+  .lugares > div:nth-child(3) { border-left: 0 }
+  .lugares > div:nth-child(n + 3) { border-top: 1px solid #2a3346 }
   .do-kit li { grid-template-columns: 48px minmax(0, 1fr); align-items: start }
   .do-kit .nivel { grid-column: 2 }
   .subida li { grid-template-columns: 48px minmax(0, 1fr); padding: 16px 0 }
@@ -272,6 +445,9 @@ dialog::backdrop { background: #060a18a6; animation: escurecer .42s }
   .linha .salvar { grid-column: 3; grid-row: 2 }
   .area > header .faixa, .area > .faixa { --l: 44px }
   .fechar { right: 14px }
+}
+@media (max-width: 360px) {
+  .parede > div { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important }

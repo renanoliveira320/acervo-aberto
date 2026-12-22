@@ -1,6 +1,8 @@
 // Peças de tela usadas tanto na montagem das páginas (Node) quanto no navegador.
 {
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // Texto dos arquivos de dados: `código`, **negrito** e [link](https://…).
+  const rico = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   const semAcento = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const apelido = (t) => semAcento(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const NIVEIS = { 1: 'Instala e usa', 2: 'Pede alguma prática', 3: 'Para quem programa' };
@@ -31,7 +33,7 @@
   const salvar = (r) => `<button class="salvar" type="button" data-salvar="${r.slug}" aria-pressed="false" aria-label="Salvar ${esc(r.nome)}">Salvar</button>`;
 
   const partilhar = (oque) => `<button class="salvar" type="button" data-partilhar="${oque}">Compartilhar</button>`;
-  const juntar = (nomes) => new Intl.ListFormat('pt-BR').format(nomes);
+  const juntar = (nomes, type = 'conjunction') => new Intl.ListFormat('pt-BR', { type }).format(nomes);
 
   const linha = (r, link) => `<article class="linha" data-slug="${r.slug}">
       ${logo(r)}
@@ -91,5 +93,5 @@
       .slice(0, quantos);
   }
 
-  globalThis.Acervo = { esc, semAcento, apelido, NIVEIS, porExtenso, haQuanto, logo, nivel, salvar, partilhar, juntar, linha, ficha, kit, parecidos, indicar };
+  globalThis.Acervo = { esc, rico, semAcento, apelido, NIVEIS, porExtenso, haQuanto, logo, nivel, salvar, partilhar, juntar, linha, ficha, kit, parecidos, indicar };
 }
