@@ -1,0 +1,33 @@
+{
+  "areas": [
+    {"id":"ia","nome":"Inteligência artificial","sobre":"Modelos, chats e agentes que você roda por conta própria."},
+    {"id":"automacao","nome":"Automação","sobre":"Para o computador fazer sozinho o que você repete."},
+    {"id":"criacao","nome":"Imagem, vídeo e áudio","sobre":"Editar, desenhar, gravar e converter sem pagar assinatura."},
+    {"id":"produtividade","nome":"Notas e documentos","sobre":"Organizar ideias, tarefas e papelada."},
+    {"id":"utilitarios","nome":"Utilitários do dia a dia","sobre":"Programas pequenos que resolvem problemas do dia a dia."},
+    {"id":"casa","nome":"Servidor em casa","sobre":"Suas fotos, filmes e arquivos num servidor que é seu."},
+    {"id":"seguranca","nome":"Segurança e privacidade","sobre":"Senhas, bloqueadores e criptografia."},
+    {"id":"dados","nome":"Dados e gráficos","sobre":"Da planilha que não abre ao painel da empresa."},
+    {"id":"dev","nome":"Criar sites e apps","sobre":"As ferramentas que quase todo projeto moderno usa."},
+    {"id":"aprender","nome":"Aprender a programar","sobre":"Cursos, roteiros e livros gratuitos."},
+    {"id":"jogos","nome":"Jogos","sobre":"Para jogar de graça ou criar o seu."},
+    {"id":"brasil","nome":"Feito no Brasil","sobre":"Criados ou mantidos por brasileiros."}
+  ],
+  "metas": [
+    {"id":"ia-privada","texto":"usar IA sem mandar meus dados para fora"},
+    {"id":"automatizar","texto":"automatizar tarefas repetitivas"},
+    {"id":"video","texto":"gravar ou editar vídeo"},
+    {"id":"imagem","texto":"criar ou melhorar imagens"},
+    {"id":"audio","texto":"editar ou transcrever áudio"},
+    {"id":"notas","texto":"organizar notas e tarefas"},
+    {"id":"documentos","texto":"resolver PDFs e documentos"},
+    {"id":"arquivos","texto":"passar arquivos entre aparelhos"},
+    {"id":"nuvem","texto":"tirar minhas fotos e arquivos da nuvem dos outros"},
+    {"id":"senhas","texto":"cuidar de senhas e privacidade"},
+    {"id":"dados","texto":"analisar dados e montar painéis"},
+    {"id":"site","texto":"criar um site ou aplicativo"},
+    {"id":"aprender","texto":"aprender a programar"},
+    {"id":"jogar","texto":"jogar de graça"},
+    {"id":"criar-jogo","texto":"criar um jogo"}
+  ]
+}

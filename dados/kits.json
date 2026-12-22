@@ -1,0 +1,80 @@
+[
+  {
+    "id": "estudos",
+    "nome": "Estudos",
+    "titulo": "Kit de estudos",
+    "frase": "Para anotar, escrever trabalhos e não perder nada no caminho.",
+    "itens": [
+      { "repo": "laurent22/joplin", "papel": "Guarda as anotações das aulas, no computador e no celular." },
+      { "repo": "ONLYOFFICE/DesktopEditors", "papel": "Escreve o trabalho, a planilha e a apresentação." },
+      { "repo": "excalidraw/excalidraw", "papel": "Desenha esquemas e mapas mentais no navegador." },
+      { "repo": "localsend/localsend", "papel": "Passa a foto da lousa do celular para o computador." },
+      { "repo": "bitwarden/clients", "papel": "Lembra a senha de cada portal por você." }
+    ]
+  },
+  {
+    "id": "conteudo",
+    "nome": "Criação de conteúdo",
+    "titulo": "Kit de criação de conteúdo",
+    "frase": "Da gravação à capa do vídeo, na ordem em que se usa.",
+    "itens": [
+      { "repo": "obsproject/obs-studio", "papel": "Grava a tela, a câmera e o microfone." },
+      { "repo": "mifi/lossless-cut", "papel": "Tira as sobras do começo e do fim em segundos." },
+      { "repo": "audacity/audacity", "papel": "Limpa o ruído e acerta o volume da voz." },
+      { "repo": "mltframework/shotcut", "papel": "Monta o vídeo com cortes, texto e música." },
+      { "repo": "GNOME/gimp", "papel": "Faz a capa e a miniatura." }
+    ]
+  },
+  {
+    "id": "empresa",
+    "nome": "Pequena empresa",
+    "titulo": "Kit da pequena empresa",
+    "frase": "Para cuidar de documentos, senhas e números sem somar mensalidades.",
+    "itens": [
+      { "repo": "ONLYOFFICE/DesktopEditors", "papel": "Faz propostas, contratos e planilhas." },
+      { "repo": "Stirling-Tools/Stirling-PDF", "papel": "Junta, comprime e protege os PDFs dos clientes." },
+      { "repo": "bitwarden/clients", "papel": "Tira as senhas do negócio do caderno e das conversas." },
+      { "repo": "n8n-io/n8n", "papel": "Liga formulário, planilha e e-mail para eles se avisarem." },
+      { "repo": "metabase/metabase", "papel": "Mostra as vendas em gráficos, a partir do banco de dados." }
+    ]
+  },
+  {
+    "id": "privacidade",
+    "nome": "Privacidade",
+    "titulo": "Kit de privacidade",
+    "frase": "Cinco trocas para deixar menos rastro e proteger o que é seu.",
+    "itens": [
+      { "repo": "gorhill/uBlock", "papel": "Barra anúncios e rastreadores no navegador. Comece por ele." },
+      { "repo": "bitwarden/clients", "papel": "Cria uma senha diferente para cada site." },
+      { "repo": "ente/ente", "papel": "Guarda as fotos cifradas, sem que o serviço possa vê-las." },
+      { "repo": "veracrypt/VeraCrypt", "papel": "Tranca o pen drive e as pastas do computador." },
+      { "repo": "ollama/ollama", "papel": "Roda a IA na sua máquina, sem mandar a conversa para fora." }
+    ]
+  },
+  {
+    "id": "servidor",
+    "nome": "Servidor em casa",
+    "titulo": "Kit do primeiro servidor em casa",
+    "frase": "Para dar uso a um computador parado. Instale um de cada vez.",
+    "itens": [
+      { "repo": "pi-hole/pi-hole", "papel": "Bloqueia anúncios na casa toda. É um bom primeiro projeto." },
+      { "repo": "immich-app/immich", "papel": "Recebe as fotos do celular sozinho." },
+      { "repo": "jellyfin/jellyfin", "papel": "Leva seus filmes e músicas para a TV." },
+      { "repo": "paperless-ngx/paperless-ngx", "papel": "Acha qualquer conta ou contrato pelo texto." },
+      { "repo": "dani-garcia/vaultwarden", "papel": "Guarda as senhas da família. Deixe para o fim, com backup pronto." }
+    ]
+  },
+  {
+    "id": "programar",
+    "nome": "Primeiros códigos",
+    "titulo": "Kit para começar a programar",
+    "frase": "Um caminho do zero ao primeiro projeto, sem pagar curso.",
+    "itens": [
+      { "repo": "freeCodeCamp/freeCodeCamp", "papel": "Ensina do zero, com exercícios no navegador." },
+      { "repo": "microsoft/vscode", "papel": "É onde você vai escrever o código." },
+      { "repo": "nilbuild/developer-roadmap", "papel": "Mostra o que estudar depois, conforme a carreira." },
+      { "repo": "EbookFoundation/free-programming-books", "papel": "Tem livros gratuitos em português para se aprofundar." },
+      { "repo": "jupyterlab/jupyterlab", "papel": "Testa ideias em Python, um pedaço de cada vez." }
+    ]
+  }
+]
