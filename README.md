@@ -22,6 +22,8 @@ O primeiro comando busca estrelas e tendências. O segundo monta o site e abre e
 
 Depois disso, a rotina roda toda segunda às 6h de Brasília.
 
+A cópia que vale é a do GitHub: a rotina grava lá os números novos toda semana. Antes de mexer nos arquivos do seu computador, baixe a versão de lá.
+
 ## Projetos novos da semana
 
 Quando um projeto desconhecido entra em alta, ele não aparece no site até ter explicação em português. Há dois caminhos:
@@ -39,6 +41,7 @@ Para impedir que um projeto apareça, coloque-o em `dados/bloqueados.json`.
 | `dados/areas.json` | As áreas e as opções da indicação ("e quero..."). Área nova precisa de um azulejo em `src/azulejos.js`. |
 | `dados/programas.json` | Os programas pagos de "O que você quer parar de pagar?" e os projetos que entram no lugar |
 | `dados/kits.json` | Os kits prontos, com o papel de cada projeto |
+| `dados/guia.json` | A área de iniciantes: trilhas, passos, erros comuns e dicionário. A numeração dos passos é automática, mas alguns textos citam passos pelo número. |
 | `dados/novidades.json` | Explicações dos projetos que entraram em alta |
 | `dados/metricas.json` e `historico.json` | Números do GitHub. O script cuida deles, não edite. |
 | `src/` | Aparência, azulejos e interação |
