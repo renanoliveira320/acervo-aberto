@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import '../src/comum.js';
 import '../src/azulejos.js';
+import { arte, dataLonga } from './revista.mjs';
 
 const { esc, NIVEIS, porExtenso } = globalThis.Acervo;
 const { moldes, peca, areas: modulos } = globalThis.Azulejos;
@@ -16,8 +17,9 @@ const RAIZ = new URL('../', import.meta.url);
 const DIST = new URL('dist/', RAIZ);
 if (!existsSync(new URL('index.html', DIST))) throw new Error('Rode node scripts/montar.mjs antes: dist/ está vazio.');
 
-const [inicio, site, { areas }, guia, avatares] = await Promise.all([
+const [inicio, edicoes, site, { areas }, guia, avatares] = await Promise.all([
   readFile(new URL('index.html', DIST), 'utf8'),
+  readFile(new URL('edicoes.json', DIST), 'utf8').then(JSON.parse),
   readFile(new URL('site.json', RAIZ), 'utf8').then(JSON.parse),
   readFile(new URL('dados/areas.json', RAIZ), 'utf8').then(JSON.parse),
   readFile(new URL('dados/guia.json', RAIZ), 'utf8').then(JSON.parse),
@@ -41,6 +43,7 @@ const cartoes = [
   ['trocar', `<div class="trocar">${marca}<h1>O que você quer parar de pagar?</h1><p class="riscos">${programas.slice(0, 13).map((p, i) => `<span${[0, 2, 5, 7, 10].includes(i) ? ' class="sim"' : ''}>${esc(p.nome)}</span>`).join(' ')}</p></div>`],
   ['comecar', cartao(guia.titulo, 'Do que é um repositório até enviar sua primeira melhoria a um projeto.', `Guia em ${guia.trilhas.reduce((s, t) => s + t.passos.length, 0)} passos, em português`,
     blocos(3, guia.trilhas.flatMap((t, n) => t.passos.map((_, i) => peca(t.area, (i + n) % 4)))))],
+  ...edicoes.map((e) => [`edicao-${e.numero}`, cartao(e.titulo, e.frase, `Edição ${e.numero}, ${dataLonga(e.data)}`, arte(e, 3, 4))]),
   ...areas.map((a) => [`area-${a.id}`, cartao(a.nome, a.sobre, `${fixos.filter((r) => r.area === a.id).length} projetos explicados em português`, blocos(2, [0, 1, 3, 2, 0, 1].map((g) => peca(a.id, g))))]),
   ...kits.map((k) => [`kit-${k.id}`, cartao(k.titulo, k.frase, k.itens.map((i) => porSlug.get(i.slug).nome).join(', '),
     blocos(3, k.itens.flatMap((i, n) => { const r = porSlug.get(i.slug); return [peca(r.area, n % 4), logoGrande(r), peca(r.area, (n + 2) % 4)]; })))]),
@@ -62,6 +65,7 @@ h1 { font-size: var(--t, 92px); font-stretch: 112%; font-weight: 600; line-heigh
 .meio p { margin-top: 14px; color: #454b59; font-size: 35px; line-height: 1.32; text-wrap: pretty }
 .pe { font-size: 25px; font-weight: 600 }
 .blocos { display: grid; grid-template-columns: repeat(var(--n), calc(630px / (var(--linhas)))); height: 630px }
+.arte { display: grid; grid-template: repeat(var(--r), 1fr) / repeat(var(--c), 1fr); height: 630px; aspect-ratio: var(--c) / var(--r) }
 .branco { display: grid; place-items: center; background: #fff }
 .branco img { width: 68%; aspect-ratio: 1; object-fit: cover }
 .trocar { --t: 74px; grid-column: 1 / -1; padding: 52px 64px; background: #14171f; color: #fff; overflow: hidden }

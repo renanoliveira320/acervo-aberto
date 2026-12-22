@@ -3,6 +3,7 @@
 // Funciona sem senha. Com a variável GITHUB_TOKEN, o limite de consultas é maior.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { fecharEdicao, restam } from './edicao.mjs';
 
 const DADOS = new URL('../dados/', import.meta.url);
 const AVATARES = new URL('avatares/', DADOS);
@@ -113,8 +114,9 @@ async function baixarAvatares(lista) {
 }
 
 const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
-const [repos, novidades, bloqueados, antigas, historico] = await Promise.all([
+const [repos, novidades, bloqueados, antigas, historico, edicoes, kits, materias] = await Promise.all([
   ler('repos.json', []), ler('novidades.json', []), ler('bloqueados.json', []), ler('metricas.json', null), ler('historico.json', {}),
+  ler('edicoes.json', []), ler('kits.json', []), ler('materias.json', []),
 ]);
 
 // Se a página de tendências falhar, a edição sai com as da semana anterior.
@@ -135,9 +137,17 @@ const baixados = await baixarAvatares(Object.values(numeros));
 historico[hoje] = Object.fromEntries(Object.entries(numeros).map(([k, v]) => [k, v.estrelas]));
 for (const dia of Object.keys(historico).sort().slice(0, -13)) delete historico[dia];
 
+// Projeto que sumiu ou foi arquivado não vira capa.
+const vivos = repos.filter((r) => numeros[r.repo] && !numeros[r.repo].arquivado);
+const fechadas = fecharEdicao({ edicoes, dia: hoje, repos: vivos, kits, materias, emAlta: alta });
+
 await Promise.all([
+  gravar('edicoes.json', fechadas),
   gravar('metricas.json', { edicao: hoje, emAlta: alta, repos: numeros }),
   gravar('historico.json', historico),
   gravar('fila.json', fila),
 ]);
-console.log(`Edição ${hoje}: ${Object.keys(numeros).length} de ${nomes.length} projetos, ${alta.length} em alta, ${fila.length} esperando explicação, ${baixados} imagens novas.`);
+const sobram = restam(fechadas, materias);
+// No GitHub, o aviso aparece no resumo da execução.
+if (sobram < 3) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}Matérias escritas para as próximas semanas: ${sobram}. Sem matéria nova em dados/materias.json, a capa usa o texto do catálogo.`);
+console.log(`Edição ${fechadas.at(-1).numero}, ${hoje}: ${Object.keys(numeros).length} de ${nomes.length} projetos, ${alta.length} em alta, ${fila.length} esperando explicação, ${baixados} imagens novas.`);

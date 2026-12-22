@@ -5,17 +5,19 @@ import { readFile, writeFile, mkdir, readdir, rm, cp } from 'node:fs/promises';
 import '../src/comum.js';
 import '../src/azulejos.js';
 import { numerar, totalDePassos, trilhas, paginaDoGuia } from './guia.mjs';
+import { fecharEdicao, materiaDe } from './edicao.mjs';
+import { capaDaSemana, conhecer, emAlta, kitDaSemana, guardadas, arquivo, edicaoInteira } from './revista.mjs';
 
-const { esc, apelido, NIVEIS, porExtenso, logo, linha, ficha, kit, parecidos, juntar } = globalThis.Acervo;
+const { esc, apelido, NIVEIS, logo, linha, ficha, kit, parecidos, juntar } = globalThis.Acervo;
 const { moldes, peca, faixa, painel, areas: comModulo } = globalThis.Azulejos;
 const RAIZ = new URL('../', import.meta.url);
 const texto = (c) => readFile(new URL(c, RAIZ), 'utf8');
 const json = async (c) => JSON.parse(await texto(c));
 const previa = process.argv.includes('--previa');
 
-const [{ areas, metas }, repos, novidades, bloqueados, metricas, historico, listaProgramas, listaKits, guiaEscrito, site, css, js, comum, azulejos] = await Promise.all([
+const [{ areas, metas }, repos, novidades, bloqueados, metricas, historico, listaProgramas, listaKits, guiaEscrito, materias, edicoesFechadas, site, css, js, comum, azulejos] = await Promise.all([
   json('dados/areas.json'), json('dados/repos.json'), json('dados/novidades.json'), json('dados/bloqueados.json'),
-  json('dados/metricas.json'), json('dados/historico.json'), json('dados/programas.json'), json('dados/kits.json'), json('dados/guia.json'), json('site.json'),
+  json('dados/metricas.json'), json('dados/historico.json'), json('dados/programas.json'), json('dados/kits.json'), json('dados/guia.json'), json('dados/materias.json'), json('dados/edicoes.json'), json('site.json'),
   texto('src/estilo.css'), texto('src/app.js'), texto('src/comum.js'), texto('src/azulejos.js'),
 ]);
 // No GitHub, a rotina informa o endereço do site. O de site.json, se preenchido, vale mais.
@@ -43,8 +45,6 @@ const completar = (r, novidade) => {
 const fixos = repos.map((r) => completar(r, false)).filter(Boolean);
 const todosNovos = novidades.map((r) => completar(r, true)).filter(Boolean);
 const porRepo = new Map([...fixos, ...todosNovos].map((r) => [r.repo.toLowerCase(), r]));
-const alta = metricas.emAlta.map((t) => ({ ...t, r: porRepo.get(t.repo.toLowerCase()) })).filter((t) => t.r).sort((a, b) => b.ganho - a.ganho);
-const barrados = metricas.emAlta.filter((t) => bloqueados.some((b) => b.repo.toLowerCase() === t.repo.toLowerCase())).length;
 const projetos = [...fixos, ...todosNovos];
 
 /* programas pagos e kits: quem saiu do catálogo some daqui sem derrubar a edição */
@@ -52,6 +52,20 @@ const achar = (repo, onde) => porRepo.get(repo.toLowerCase()) ?? (console.warn(`
 const programas = listaProgramas.map((p) => ({ ...p, id: apelido(p.nome), por: p.por.map((x) => achar(x, 'programas.json')).filter(Boolean) })).filter((p) => p.por.length);
 const kits = listaKits.map((k) => ({ ...k, itens: k.itens.map(({ repo, papel }) => ({ r: achar(repo, 'kits.json'), papel })).filter((i) => i.r) })).filter((k) => k.itens.length > 1);
 const alternativaA = (r) => juntar(programas.filter((p) => !p.generico && p.por.includes(r)).map((p) => `${p.artigo ?? 'ao'} ${p.nome}`));
+
+/* edições, da mais nova para a mais antiga. A desta semana já vem fechada pela rotina; se faltar, é montada aqui. */
+const edicoes = fecharEdicao({ edicoes: edicoesFechadas, dia: metricas.edicao, repos: repos.filter((r) => metricas.repos[r.repo]), kits: listaKits, materias, emAlta: metricas.emAlta }).map((e) => {
+  const r = porRepo.get(e.capa.repo.toLowerCase());
+  return {
+    ...e, r, materia: materiaDe(e, materias, r),
+    conhecer: e.conhecer.map((n) => porRepo.get(n.toLowerCase())).filter(Boolean),
+    kit: kits.find((k) => k.id === e.kit),
+    alta: e.alta.map((t) => ({ ...t, r: porRepo.get(t.repo.toLowerCase()) })).filter((t) => t.r).sort((a, b) => b.ganho - a.ganho),
+    barrados: e.alta.filter((t) => bloqueados.some((b) => b.repo.toLowerCase() === t.repo.toLowerCase())).length,
+  };
+}).sort((a, b) => b.numero - a.numero);
+const atual = edicoes[0];
+
 const daArea = (id) => fixos.filter((r) => r.area === id).sort((a, b) => b.estrelas - a.estrelas);
 
 const [ano, mes, dia] = metricas.edicao.split('-').map(Number);
@@ -86,7 +100,7 @@ function pagina({ titulo, descricao, base = '', caminho = '', cartao = 'inicio',
 <head>
 <meta charset="utf-8">
 <title>${esc(titulo)}</title>
-${previa ? '<meta name="claude:search" content="Catálogo em português de projetos do GitHub, separado por área. A pessoa procura por assunto ou dificuldade, recebe indicações, lê o que cada projeto faz e salva os preferidos. A abertura é um painel de azulejos geométricos em azul e branco, em que cada peça é um projeto. Também: diretório de software livre, lista de repositórios, GitHub Trending explicado.">' : ''}
+${previa ? '<meta name="claude:search" content="Revista semanal em português sobre projetos do GitHub, com capa, matéria de destaque e arquivo de edições, junto de um catálogo separado por área. A pessoa procura por assunto ou dificuldade, recebe indicações, lê o que cada projeto faz e salva os preferidos. A capa e o catálogo usam painéis de azulejos geométricos em azul e branco. Também: diretório de software livre, lista de repositórios, GitHub Trending explicado.">' : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(descricao)}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
@@ -113,7 +127,7 @@ ${codigo}
 
 const rodape = (base) => `<footer class="rodape">${painel(72)}<div class="miolo">
   <div><h2>${esc(site.nome)}</h2><p>Projetos do GitHub explicados em português, com edição nova toda segunda-feira.</p>${site.repositorio ? `<p><a href="${esc(site.repositorio)}/issues/new">Indique um projeto</a></p>` : ''}</div>
-  <div><h3>Como os projetos entram</h3><p>A seleção é nossa, não é automática nem paga. Estrelas, licença e data da última mudança vêm do GitHub na edição de ${edicao}.</p></div>
+  <div><h3>Como os projetos entram</h3><p>A seleção é nossa, não é automática nem paga. Estrelas, licença e data da última mudança vêm do GitHub, conferidas em ${edicao}.</p></div>
   <div><h3>Antes de instalar</h3><p>Baixe sempre pelo site oficial ou pelo repositório indicado. Nem todo projeto tem licença totalmente livre: confira antes de usar numa empresa.</p></div>
 </div></footer>`;
 
@@ -155,29 +169,22 @@ const muro = Array.from({ length: FILEIRAS }, (_, n) => areas.map((a, c) => {
   const desenho = peca(a.id, giro).replace('style="', `style="--d:${n + c};`);
   return r ? `<button type="button" data-abrir="${r.slug}" aria-label="${esc(r.nome)}: ${esc(r.resumo)}">${desenho}${logo(r)}</button>` : `<span aria-hidden="true">${desenho}</span>`;
 }).join('')).join('');
-const maior = alta[0]?.ganho ?? 1;
-const VISIVEIS = 6;
 const blocoArea = (a, link, h = 'h2') => `${faixa(a.id, 24)}<header><${h}>${esc(a.nome)}</${h}><p>${esc(a.sobre)}</p></header>${ordenados[a.id].map((r) => linha(r, link)).join('')}`;
 
 const doGuia = (base) => (previa ? '#iniciantes' : `${base}comecar/`);
+const para = (base) => ({ edicao: (e) => (previa ? `#edicao-${e.numero}` : `${base}edicao/${e.numero}/`), arquivo: previa ? '#edicoes' : `${base}edicoes/` });
+const outrosKits = kits.filter((k) => k !== atual.kit);
 const inicio = (link) => `
-<header class="topo miolo" id="inicio">${marca('')}<nav aria-label="Principal"><a href="${doGuia('')}">Iniciantes</a><a href="#trocar">Parar de pagar</a><a href="#em-alta">Em alta</a><a href="#kits">Kits</a><a href="#catalogo">Catálogo</a><a href="#catalogo" data-buscar>Buscar</a></nav>${botaoSalvos}</header>
-<main class="abertura">
-  <div class="fala"><h1>O melhor do GitHub, explicado em português</h1>
-    <p>${fixos.length} projetos em ${areas.length} áreas. Cada um diz o que faz, para que serve e quando não vale a pena. Edição de ${edicao}, renovada toda segunda-feira.</p>
-    <div class="acoes"><a class="botao" href="#catalogo">Ver o catálogo</a><a class="botao claro" href="#indicacao">Receber uma indicação</a></div></div>
-  <div class="muro" role="group" aria-label="Painel de projetos. Use as setas para percorrer.">${muro}</div>
-  <div class="legenda" aria-hidden="true"><b>Cada azulejo é um projeto</b><p>Cada coluna é uma área, do mais popular ao menos.</p></div>
-</main>
+${capaDaSemana({ e: atual, nome: site.nome, para: para(''), topo: `<header class="topo miolo" id="inicio"><span class="sinal" aria-hidden="true">${[0, 1, 3, 2].map((g) => peca('ia', g)).join('')}</span><nav aria-label="Principal"><a href="${para('').arquivo}">Edições</a><a href="#em-alta">Em alta</a><a href="#trocar">Parar de pagar</a><a href="#kits">Kits</a><a href="${doGuia('')}">Iniciantes</a><a href="#catalogo">Catálogo</a><a href="#catalogo" data-buscar>Buscar</a></nav>${botaoSalvos}</header>` })}
+
+${conhecer(atual, link, { id: 'conhecer' })}
+
+${emAlta(atual, link, { id: 'em-alta' })}
 
 ${secaoTrocar()}
 
-<section class="alta" id="em-alta"><div class="miolo">
-  <header><h2>Em alta nesta semana</h2>
-  <p class="menor">Da lista de tendências do GitHub, com as estrelas ganhas em sete dias.${barrados ? ` ${barrados === 1 ? 'Um projeto da lista ficou' : `${barrados} projetos da lista ficaram`} de fora, por conteúdo adulto ou uso em ataques.` : ''}</p></header>
-  <div><ul class="subida">${alta.map(({ r, ganho }, i) => `<li${i >= VISIVEIS ? ' hidden' : ''}>${logo(r)}<div><h3><a href="${esc(link(r))}" data-abrir="${r.slug}">${esc(r.nome)}</a></h3><p>${esc(r.resumo)}</p></div><div class="barra"><i style="--v:${Math.max(3, Math.round((ganho / maior) * 100))}"></i>+${porExtenso(ganho)} estrelas</div></li>`).join('')}</ul>
-  ${alta.length > VISIVEIS ? `<button class="botao claro mais" type="button" id="mais-alta">Ver mais ${alta.length - VISIVEIS}</button>` : ''}</div>
-</div></section>
+<section class="kits miolo" id="kits">${atual.kit ? kitDaSemana(atual.kit, link, linkKit(atual.kit, '')) : ''}
+${outrosKits.length ? `<h2 class="outros">${atual.kit ? 'Outros kits' : 'Kits prontos'}</h2>${listaDeKits(outrosKits, '')}` : ''}</section>
 
 <section class="iniciantes"><div class="miolo">
   <header><h2>Nunca usou o GitHub?</h2><p>Aprenda do zero em ${totalDePassos(guia)} passos, em português. A cada passo feito, um azulejo é pintado.</p><a class="botao" href="${doGuia('')}">Começar do zero</a></header>
@@ -189,8 +196,13 @@ ${secaoTrocar()}
   <ul class="sugestoes" id="indicados" aria-live="polite"></ul>
 </div></section>
 
-<section class="kits miolo" id="kits"><header><h2>Kits prontos</h2><p>Projetos que funcionam bem juntos, escolhidos por perfil.</p></header>
-${listaDeKits(kits, '')}</section>
+<section class="abertura" id="acervo">
+  <div class="fala"><h2>${fixos.length} projetos em ${areas.length} áreas</h2>
+    <p>É daqui que saem as matérias. Cada projeto diz o que faz, para que serve e quando não vale a pena.</p>
+    <div class="acoes"><a class="botao" href="#catalogo">Ver o catálogo</a><a class="botao claro" href="#indicacao">Receber uma indicação</a></div></div>
+  <div class="muro" role="group" aria-label="Painel de projetos. Use as setas para percorrer.">${muro}</div>
+  <div class="legenda" aria-hidden="true"><b>Cada azulejo é um projeto</b><p>Cada coluna é uma área, do mais popular ao menos.</p></div>
+</section>
 
 <div class="catalogo miolo" id="catalogo">
   <aside class="lado"><div role="search"><label class="so-leitor" for="busca">Buscar projeto</label><input id="busca" type="search" placeholder="Notion, PDF…" autocomplete="off"></div>
@@ -201,7 +213,14 @@ ${listaDeKits(kits, '')}</section>
     <div class="nada" id="nada" hidden><h2>Nenhum projeto com esses termos</h2><p>Tente uma palavra mais simples, como “vídeo” ou “senha”, ou aceite qualquer dificuldade.</p><button class="botao" type="button" id="limpar">Limpar busca</button></div>
     ${areas.map((a) => `<section class="area" id="a-${a.id}">${blocoArea(a, link)}</section>`).join('')}
   </div>
-</div>`;
+</div>
+
+${guardadas(edicoes, site.nome, para(''))}`;
+
+const navInterna = (base) => `<nav aria-label="Principal"><a href="${para(base).arquivo}">Edições</a><a href="${previa ? '' : base}#em-alta">Em alta</a><a href="${previa ? '#trocar' : `${base}trocar/`}">Parar de pagar</a><a href="${previa ? '' : base}#kits">Kits</a><a href="${doGuia(base)}">Iniciantes</a><a href="${previa ? '' : base}#catalogo">Catálogo</a></nav>`;
+const topoInterno = (base) => `<header class="topo miolo">${marca(base)}${navInterna(base)}${botaoSalvos}</header>`;
+const paginaDaEdicao = (e, base, link) => edicaoInteira({ e, anterior: edicoes[edicoes.indexOf(e) + 1], seguinte: edicoes[edicoes.indexOf(e) - 1], topo: topoInterno(base), link, para: para(base), linkKit: (k) => linkKit(k, base) });
+const paginaDoArquivo = (base) => arquivo({ edicoes, nome: site.nome, topo: topoInterno(base), para: para(base) });
 
 const saida = new URL(previa ? 'previa/' : 'dist/', RAIZ);
 await rm(saida, { recursive: true, force: true });
@@ -213,10 +232,9 @@ const gravar = async (caminho, conteudo) => {
 };
 
 const tituloInicio = previa ? site.nome : `${site.nome}: o melhor do GitHub, explicado em português`;
-await gravar('index.html', pagina({ titulo: tituloInicio, descricao: site.descricao, corpo: previa ? (link) => `<div data-vista>${inicio(link)}</div><div data-vista hidden><header class="topo miolo">${marca('')}<nav aria-label="Principal"><a href="#trocar">Parar de pagar</a><a href="#em-alta">Em alta</a><a href="#kits">Kits</a><a href="#catalogo">Catálogo</a></nav>${botaoSalvos}</header>${paginaDoGuia(guia)}</div>` : inicio }));
+await gravar('index.html', pagina({ titulo: tituloInicio, descricao: site.descricao, corpo: previa ? (link) => `<div data-vista>${inicio(link)}</div><div data-vista hidden>${topoInterno('')}${paginaDoGuia(guia)}</div><div data-vista id="edicoes" hidden>${paginaDoArquivo('')}</div>${edicoes.map((e) => `<div data-vista id="edicao-${e.numero}" hidden>${paginaDaEdicao(e, '', link)}</div>`).join('')}` : inicio }));
 
 if (!previa) {
-  const topoInterno = (base) => `<header class="topo miolo">${marca(base)}<nav aria-label="Principal"><a href="${doGuia(base)}">Iniciantes</a><a href="${base}trocar/">Parar de pagar</a><a href="${base}#em-alta">Em alta</a><a href="${base}#kits">Kits</a><a href="${base}#catalogo">Catálogo</a></nav>${botaoSalvos}</header>`;
   const tarefas = projetos.map((r) => {
     const base = '../../';
     const perto = parecidos(r, fixos), alternativa = alternativaA(r);
@@ -241,6 +259,14 @@ if (!previa) {
       corpo: (link) => `${topoInterno(base)}<main><div class="pagina">${kit(k, link, 'h1')}</div><section class="kits miolo"><header><h2>Outros kits</h2></header>${listaDeKits(kits.filter((o) => o !== k), base)}</section></main>`,
     }));
   }));
+  tarefas.push(...edicoes.map((e) => gravar(`edicao/${e.numero}/index.html`, pagina({
+    titulo: `${e.materia.titulo} | ${site.nome}`, descricao: e.materia.frase, base: '../../', caminho: `edicao/${e.numero}/`, cartao: `edicao-${e.numero}`,
+    corpo: (link) => paginaDaEdicao(e, '../../', link),
+  }))));
+  tarefas.push(gravar('edicoes/index.html', pagina({
+    titulo: `Todas as edições | ${site.nome}`, descricao: `O arquivo da revista: uma matéria por semana sobre um projeto do GitHub, explicado em português. A mais nova é “${atual.materia.titulo}”.`, base: '../', caminho: 'edicoes/',
+    corpo: () => paginaDoArquivo('../'),
+  })));
   tarefas.push(gravar('trocar/index.html', pagina({
     titulo: `Alternativas gratuitas a programas pagos | ${site.nome}`, descricao: `O que usar no lugar de ${juntar(programas.slice(0, 6).map((p) => p.nome))} e outros ${programas.length - 6} programas, explicado em português.`, base: '../', caminho: 'trocar/', cartao: 'trocar',
     corpo: (link) => `${topoInterno('../')}<main>${secaoTrocar('h1', false)}<section class="todas miolo"><h2>Todas as trocas</h2><dl>${programas.map((p) => `<div><dt>${esc(p.nome)}</dt><dd>${p.por.map((r) => `<p><a href="${esc(link(r))}" data-abrir="${r.slug}">${esc(r.nome)}</a> ${esc(r.resumo)}</p>`).join('')}</dd></div>`).join('')}</dl></section></main>`,
@@ -250,12 +276,14 @@ if (!previa) {
     corpo: () => `${topoInterno('../')}${paginaDoGuia(guia)}`,
   })));
   tarefas.push(gravar('estilo.css', css), gravar('avatares.css', cssImagens), gravar('app.js', js), gravar('comum.js', comum), gravar('azulejos.js', azulejos), gravar('.nojekyll', ''),
+    // Lido por cartoes.mjs, para desenhar a imagem de cada edição.
+    gravar('edicoes.json', JSON.stringify(edicoes.map(({ numero, data, capa, materia }) => ({ numero, data, capa, titulo: materia.titulo, frase: materia.frase })))),
     cp(new URL('dados/avatares/', RAIZ), new URL('avatares/', saida), { recursive: true }));
   if (URL_SITE) {
-    const paginas = ['', 'comecar/', 'trocar/', ...kits.map((k) => `kit/${k.id}/`), ...projetos.map((r) => `repo/${r.slug}/`), ...areas.map((a) => `area/${a.id}/`)];
+    const paginas = ['', 'edicoes/', ...edicoes.map((e) => `edicao/${e.numero}/`), 'comecar/', 'trocar/', ...kits.map((k) => `kit/${k.id}/`), ...projetos.map((r) => `repo/${r.slug}/`), ...areas.map((a) => `area/${a.id}/`)];
     tarefas.push(gravar('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paginas.map((p) => `<url><loc>${URL_SITE}/${p}</loc><lastmod>${metricas.edicao}</lastmod></url>`).join('')}</urlset>`));
     tarefas.push(gravar('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${URL_SITE}/sitemap.xml\n`));
   }
   await Promise.all(tarefas);
 }
-console.log(`${previa ? 'Prévia' : 'Site'} da edição de ${edicao}: ${fixos.length} projetos, ${alta.length} em alta${previa ? '' : `, ${3 + kits.length + projetos.length + areas.length} páginas`}.`);
+console.log(`${previa ? 'Prévia' : 'Site'} da edição de ${edicao}: número ${atual.numero}, ${fixos.length} projetos, ${atual.alta.length} em alta${previa ? '' : `, ${4 + edicoes.length + kits.length + projetos.length + areas.length} páginas`}.`);
