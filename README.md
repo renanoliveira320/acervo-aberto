@@ -1,6 +1,6 @@
 # Acervo Aberto
 
-Catálogo que reúne projetos do GitHub por área e explica cada um em português. Toda segunda-feira ele busca os números novos e se publica sozinho.
+Revista semanal sobre projetos do GitHub, em português, com um catálogo separado por área. Toda segunda-feira ela busca os números novos, fecha a edição e se publica sozinha.
 
 ## Ver no seu computador
 
@@ -24,6 +24,17 @@ Depois disso, a rotina roda toda segunda às 6h de Brasília.
 
 A cópia que vale é a do GitHub: a rotina grava lá os números novos toda semana. Antes de mexer nos arquivos do seu computador, baixe a versão de lá.
 
+## A edição da semana
+
+Cada edição tem uma capa com matéria, três projetos para conhecer, os que estão em alta e um kit. A rotina de segunda escolhe tudo e grava em `dados/edicoes.json`. As edições antigas continuam no ar, em `/edicoes/`.
+
+- **Matérias.** Ficam em `dados/materias.json` e saem na ordem do arquivo, uma por semana. Para mudar a próxima capa, mude a ordem. Para escrever outra, copie um bloco: `repo` precisa estar em `dados/repos.json`, e os textos aceitam `**negrito**`, código entre crases e `[link](https://...)`.
+- **Quando as matérias acabam.** A edição sai do mesmo jeito, com um projeto que ainda não foi capa e o texto que ele já tem no catálogo. Quando restam menos de três, a rotina avisa no resumo da execução, em **Actions**.
+- **Rodar no meio da semana.** Atualiza os números da edição atual, sem criar outra e sem trocar a capa.
+- **O desenho da capa** é gerado a partir do número da edição e da área do projeto, em `scripts/revista.mjs`.
+
+Não apague `dados/edicoes.json`: é ele que guarda a numeração e o arquivo.
+
 ## Projetos novos da semana
 
 Quando um projeto desconhecido entra em alta, ele não aparece no site até ter explicação em português. Há dois caminhos:
@@ -39,6 +50,8 @@ Para impedir que um projeto apareça, coloque-o em `dados/bloqueados.json`.
 | --- | --- |
 | `dados/repos.json` | Os projetos fixos e suas explicações. É aqui que você edita a curadoria. |
 | `dados/areas.json` | As áreas e as opções da indicação ("e quero..."). Área nova precisa de um azulejo em `src/azulejos.js`. |
+| `dados/materias.json` | As matérias de capa, na ordem em que vão sair |
+| `dados/edicoes.json` | As edições já fechadas. O script cuida dele, não edite. |
 | `dados/programas.json` | Os programas pagos de "O que você quer parar de pagar?" e os projetos que entram no lugar |
 | `dados/kits.json` | Os kits prontos, com o papel de cada projeto |
 | `dados/guia.json` | A área de iniciantes: trilhas, passos, erros comuns e dicionário. A numeração dos passos é automática, mas alguns textos citam passos pelo número. |
