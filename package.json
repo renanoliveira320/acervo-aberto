@@ -1,0 +1,17 @@
+{
+  "name": "feira-livre",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "atualizar": "node scripts/atualizar.mjs",
+    "explicar": "node scripts/explicar.mjs",
+    "montar": "node scripts/montar.mjs",
+    "cartoes": "node scripts/cartoes.mjs",
+    "ver": "node scripts/montar.mjs && node scripts/servir.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "zod": "^4.6.7"
+  }
+}
