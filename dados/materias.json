@@ -1,0 +1,230 @@
+[
+ {
+  "repo": "localsend/localsend",
+  "titulo": "As fotos da ceia, direto de um celular para o outro",
+  "frase": "O LocalSend passa arquivos entre aparelhos pelo Wi-Fi de casa. Sem conta, sem cabo e sem mandar nada para a internet.",
+  "abre": [
+   "Toda festa termina do mesmo jeito: as fotos estão espalhadas em sete celulares, uns Android, outros iPhone, e alguém promete mandar depois. O depois vira um grupo de mensagens, com cem arquivos soltos e, muitas vezes, com a qualidade reduzida no caminho.",
+   "O LocalSend resolve isso enquanto todo mundo ainda está na sala. É um aplicativo gratuito que encontra os outros aparelhos ligados ao mesmo Wi-Fi e manda os arquivos direto de um para o outro."
+  ],
+  "partes": [
+   { "titulo": "O que acontece quando você envia", "texto": [
+    "O aplicativo não usa servidor nem pede cadastro. O arquivo sai de um aparelho e chega ao outro pela rede da casa. Se a internet cair e o roteador continuar ligado, ele segue funcionando.",
+    "A transferência vai cifrada, com um certificado que cada aparelho cria na hora. Se quiser mais uma trava, dá para exigir um PIN."
+   ] },
+   { "titulo": "Marcas diferentes, a mesma tela", "texto": [
+    "Há versões para Android, iPhone, Windows, Mac e Linux, e todas conversam entre si. Fotos, vídeos, documentos e textos passam do mesmo jeito, e qualquer tipo de arquivo é aceito.",
+    "O que chega vai para a pasta de downloads. Você pode trocar o destino nos ajustes."
+   ] },
+   { "titulo": "Quando um aparelho não acha o outro", "texto": [
+    "O problema costuma estar na rede. Muitos roteadores isolam um aparelho do outro, principalmente na rede de visitas: conecte todos à rede principal.",
+    "No Windows, marque a rede como **privada**, porque na pública o sistema é mais restritivo. No iPhone e no Mac, confira se o aplicativo tem permissão de **Rede Local**. Se houver uma VPN ligada, desligue por um momento."
+   ] }
+  ],
+  "olho": "Se a internet cair e o roteador continuar ligado, ele segue funcionando.",
+  "passos": [
+   "Instale em dois aparelhos, pela loja de aplicativos de cada um ou pelo [site do projeto](https://localsend.org/download).",
+   "Conecte os dois ao mesmo Wi-Fi e abra o aplicativo em ambos.",
+   "No aparelho que tem as fotos, escolha os arquivos e toque no nome do outro.",
+   "No outro, aceite o envio."
+  ],
+  "cuidado": "Ele só serve para quem está perto, porque não funciona pela internet. E prefira a loja de aplicativos: instalado por fora, ele não se atualiza sozinho.",
+  "fontes": [["Site do LocalSend", "https://localsend.org"], ["Documentação no GitHub", "https://github.com/localsend/localsend"]]
+ },
+ {
+  "repo": "bitwarden/clients",
+  "titulo": "Ano novo, uma senha só para lembrar",
+  "frase": "O Bitwarden cria, guarda e preenche as outras. O plano gratuito não limita senhas nem aparelhos.",
+  "abre": [
+   "Quem usa a mesma senha em vinte sites tem vinte portas com a mesma chave. Basta um deles vazar para alguém testar a combinação nos outros dezenove.",
+   "Decorar vinte senhas diferentes não é solução. Um cofre de senhas é: ele inventa uma para cada site, guarda todas cifradas e preenche quando você precisa. Você decora só a do cofre."
+  ],
+  "partes": [
+   { "titulo": "O que vem de graça", "texto": [
+    "O plano gratuito aceita quantas senhas e quantos aparelhos você quiser. Guarda também chaves de acesso, o tipo de login que dispensa senha, e permite dividir itens com mais uma pessoa.",
+    "O plano pago custava US$ 19,80 por ano em dezembro de 2026. Ele acrescenta, entre outras coisas, um gerador de códigos de verificação e o acesso de emergência para alguém de confiança."
+   ] },
+   { "titulo": "A senha que ninguém recupera", "texto": [
+    "O cofre é cifrado de um jeito que nem a empresa consegue abrir, e ela avisa que não tem como ver nem trocar a sua senha principal. Isso protege você e também cobra um preço: se você esquecer a senha e não tiver outra forma de entrar, o conteúdo se perde.",
+    "Escolha uma frase longa, com pelo menos 12 caracteres. Escreva num papel e guarde com seus documentos."
+   ] },
+   { "titulo": "Traga as senhas que já estão no navegador", "texto": [
+    "Não é preciso digitar nada de novo. O Chrome exporta tudo num arquivo CSV, e o Bitwarden importa.",
+    "Esse arquivo é a parte delicada, porque guarda as senhas em texto aberto. Não mande por e-mail e apague assim que a importação terminar."
+   ] }
+  ],
+  "olho": "Vinte sites com a mesma senha são vinte portas com a mesma chave.",
+  "passos": [
+   "Crie a conta gratuita em [bitwarden.com](https://bitwarden.com) e anote a senha principal em papel.",
+   "No Chrome, abra `chrome://password-manager/settings` e baixe o arquivo com as suas senhas.",
+   "No Bitwarden, procure a opção de importar (**Import**), escolha o formato do Chrome e selecione o arquivo.",
+   "Apague o arquivo, inclusive da lixeira.",
+   "Instale a extensão no navegador e o aplicativo no celular, e ative o preenchimento automático em cada um.",
+   "Ligue a verificação em duas etapas. Por aplicativo autenticador ou por e-mail, ela é gratuita."
+  ],
+  "cuidado": "Se você não quer suas senhas na internet nem cifradas, o KeePassXC guarda tudo num arquivo só seu. Nesse caso, as cópias de segurança ficam por sua conta.",
+  "fontes": [["Planos e preços", "https://bitwarden.com/pricing/"], ["Senha principal", "https://bitwarden.com/help/master-password/"], ["Importar do Chrome", "https://bitwarden.com/help/import-from-chrome/"], ["Verificação em duas etapas", "https://bitwarden.com/help/setup-two-step-login/"]]
+ },
+ {
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "titulo": "A primeira linha de código cabe em janeiro",
+  "frase": "O freeCodeCamp ensina a programar no navegador, com projetos e certificado. Não cobra nada em nenhuma etapa.",
+  "abre": [
+   "Quem decide aprender a programar costuma travar antes da primeira aula: são cursos demais, preços demais e opiniões demais.",
+   "O freeCodeCamp corta essa etapa. É uma organização sem fins lucrativos, mantida por doações, com um caminho já montado. Você abre o site, lê uma explicação curta e escreve o código ali mesmo."
+  ],
+  "partes": [
+   { "titulo": "Um projeto de cada vez", "texto": [
+    "O ensino é por projeto, não por vídeo longo. Você constrói passo a passo, no navegador ou no aplicativo de celular, e o site confere se o código funciona.",
+    "O currículo principal tem seis partes: páginas da web, JavaScript, bibliotecas de interface, Python, bancos de dados e o lado do servidor. Cada curso tem lições, prática, revisão e questionários."
+   ] },
+   { "titulo": "O certificado e o que ele vale", "texto": [
+    "Cada uma das seis partes rende um certificado gratuito, que pode ser conferido por link e posto no currículo. Para receber, é preciso concluir as atividades e passar na prova.",
+    "Ele mostra o que você estudou, mas não é diploma. Guarde também os projetos num repositório do GitHub: é o que deixa ver como você trabalha."
+   ] },
+   { "titulo": "E o inglês?", "texto": [
+    "O site tem versão em português. Nem tudo está traduzido, então algumas lições podem aparecer em inglês.",
+    "Há ainda dois cursos gratuitos de inglês para quem programa, nos níveis A2 e B1. Os dois estavam em fase de testes em dezembro de 2026."
+   ] }
+  ],
+  "olho": "Você lê uma explicação curta e escreve o código ali mesmo.",
+  "passos": [
+   "Abra [freecodecamp.org/portuguese](https://www.freecodecamp.org/portuguese/) e entre com uma conta, para guardar o progresso.",
+   "Comece por design responsivo, a parte que ensina a fazer páginas da web.",
+   "Marque um horário fixo na semana e termine sempre no fim de um passo, nunca no meio.",
+   "Quando travar, pergunte no [fórum](https://forum.freecodecamp.org)."
+  ],
+  "cuidado": "Não há professor nem prazo. Se você só estuda com cobrança, combine com alguém de fazer junto.",
+  "fontes": [["freeCodeCamp em português", "https://www.freecodecamp.org/portuguese/"], ["Currículo no GitHub", "https://github.com/freeCodeCamp/freeCodeCamp"], ["Sobre a organização", "https://www.freecodecamp.org/news/about/"]]
+ },
+ {
+  "repo": "Stirling-Tools/Stirling-PDF",
+  "titulo": "A papelada de janeiro, sem subir documento em site nenhum",
+  "frase": "O Stirling PDF junta, divide, comprime e assina PDFs no seu computador. No modo local, nada é enviado.",
+  "abre": [
+   "Matrícula, contrato de aluguel, imposto do carro. Janeiro é o mês de juntar três PDFs num só e descobrir que o portal só aceita arquivo pequeno.",
+   "A saída mais rápida costuma ser o primeiro site gratuito que aparece na busca. Só que o documento tem seu CPF, seu endereço e sua assinatura, e você acabou de enviar tudo isso a um desconhecido."
+  ],
+  "partes": [
+   { "titulo": "O mesmo serviço, na sua máquina", "texto": [
+    "O Stirling PDF tem aplicativo para Windows, Mac e Linux. Na primeira abertura, escolha continuar sem entrar em conta. A partir daí ele trabalha só no computador.",
+    "As ferramentas de uso manual são gratuitas. Dá para juntar, dividir, comprimir, girar e reordenar páginas, pôr ou tirar senha e cobrir trechos sigilosos."
+   ] },
+   { "titulo": "O que pede servidor", "texto": [
+    "Algumas funções não rodam no modo local. A principal é reconhecer texto em página escaneada, que precisa da nuvem da empresa ou de um servidor seu. Elas aparecem marcadas com uma nuvem, então você sabe antes de clicar.",
+    "Converter Word em PDF, ou o contrário, roda no computador, mas o programa pede que você entre numa conta."
+   ] },
+   { "titulo": "Assinar não é tudo igual", "texto": [
+    "A ferramenta **Sign** põe o desenho da sua assinatura na página. Ela aparece, mas qualquer pessoa pode copiar. Serve quando o outro lado só quer ver o papel assinado.",
+    "Quando for preciso provar quem assinou, use **Sign with Certificate**. Ela exige um certificado digital e mostra se o arquivo mudou depois."
+   ] }
+  ],
+  "olho": "O documento tem seu CPF, seu endereço e sua assinatura.",
+  "passos": [
+   "Baixe o aplicativo em [stirling.com/download](https://www.stirling.com/download).",
+   "Ao abrir, escolha **Continue without signing in**.",
+   "Use **Merge** para juntar, **Split** para dividir e **Compress** para diminuir.",
+   "Abra o resultado e confira todas as páginas antes de apagar os originais."
+  ],
+  "cuidado": "Se o seu caso é um PDF por ano e nada nele é sigiloso, um site conhecido resolve sem instalar nada.",
+  "fontes": [["Onde cada ferramenta roda", "https://docs.stirlingpdf.com/Desktop/Where-Tools-Run/"], ["Instalação", "https://docs.stirlingpdf.com/Desktop/Install/"], ["Assinatura", "https://docs.stirlingpdf.com/Tools/Security/Sign/"], ["Planos e preços", "https://www.stirling.com/pricing"]]
+ },
+ {
+  "repo": "immich-app/immich",
+  "titulo": "As férias acabaram, as fotos ficam em casa",
+  "frase": "O Immich copia as fotos do celular para um computador seu e deixa buscar por rosto, lugar ou assunto.",
+  "abre": [
+   "O aviso de armazenamento cheio costuma chegar na volta da viagem. A saída comum é pagar mais alguns gigabytes por mês, todo mês, enquanto você tiver fotos.",
+   "O Immich é outra resposta. Ele faz o que se espera de um serviço de fotos, com cópia automática, álbuns divididos e busca, mas roda num computador que fica com você."
+  ],
+  "partes": [
+   { "titulo": "O que ele faz com as suas fotos", "texto": [
+    "O aplicativo para Android e iPhone envia os álbuns que você escolher. No servidor, o programa agrupa rostos, põe as fotos num mapa e encontra imagens pelo assunto.",
+    "Cada pessoa da casa pode ter a própria conta e dividir as fotos com outra."
+   ] },
+   { "titulo": "O computador que você precisa", "texto": [
+    "O custo está aqui. O projeto pede no mínimo 6 GB de memória e dois núcleos de processador, e recomenda Linux. Instalar em Windows ou Mac é desencorajado pela documentação.",
+    "A instalação usa o Docker e algumas linhas de terminal. Se você nunca fez isso, peça ajuda na primeira vez. Ou comece pelo Ente, que guarda as fotos cifradas e cuida do servidor por você."
+   ] },
+   { "titulo": "Ele não é a sua cópia de segurança", "texto": [
+    "O próprio projeto avisa: siga a regra 3-2-1. São três cópias, em dois tipos de mídia, com uma delas fora de casa. O Immich não leva os arquivos para outro lugar, então essa parte é sua.",
+    "Só apague as fotos da nuvem depois que a segunda cópia existir e você tiver aberto algumas para conferir."
+   ] }
+  ],
+  "olho": "Só apague as fotos da nuvem depois que a segunda cópia existir.",
+  "passos": [
+   "Na página de [início rápido](https://docs.immich.app/overview/quick-start), baixe `docker-compose.yml` e `example.env`. Renomeie o segundo para `.env`.",
+   "No `.env`, escolha a pasta das fotos em `UPLOAD_LOCATION` e troque a senha em `DB_PASSWORD`.",
+   "Na mesma pasta, rode `docker compose up -d`.",
+   "No navegador, abra o endereço do computador com `:2283` no fim. A primeira conta criada é a de quem administra.",
+   "No celular, instale o aplicativo, informe o mesmo endereço, toque no ícone de nuvem e ligue a cópia."
+  ],
+  "cuidado": "Não abra o servidor direto para a internet. Para usar fora de casa, a documentação recomenda uma VPN ou um domínio com certificado.",
+  "fontes": [["Início rápido", "https://docs.immich.app/overview/quick-start"], ["Requisitos", "https://docs.immich.app/install/requirements"], ["Cópias de segurança", "https://docs.immich.app/administration/backup-and-restore"], ["Perguntas frequentes", "https://docs.immich.app/FAQ"]]
+ },
+ {
+  "repo": "obsproject/obs-studio",
+  "titulo": "Grave a primeira aula do ano sem pagar pelo programa",
+  "frase": "O OBS Studio junta tela, câmera e microfone numa gravação só. Assusta na primeira vez, mas o básico cabe em cinco passos.",
+  "abre": [
+   "A tela inicial do OBS parece uma mesa de som: vários painéis, nenhum botão grande e uma área preta no meio. Muita gente fecha o programa aí.",
+   "Vale insistir. É um programa livre e gratuito de gravação e transmissão, e quase tudo o que assusta pode ser ignorado no começo. Você só precisa entender duas palavras."
+  ],
+  "partes": [
+   { "titulo": "Fonte e cena", "texto": [
+    "**Fonte** é cada coisa que aparece na gravação: a tela, a câmera, uma imagem, um texto. **Cena** é um conjunto de fontes arrumado do seu jeito.",
+    "Uma aula pode ter duas cenas. A primeira só com a câmera, para a abertura. A segunda com a tela inteira e a câmera no canto. Trocar de uma para a outra é um clique."
+   ] },
+   { "titulo": "Som primeiro", "texto": [
+    "Por padrão, o OBS já ouve o som do computador e o microfone. Fale alguma coisa e olhe o mixer de áudio: a barra precisa se mexer. Se não mexer, escolha o aparelho certo nas configurações de áudio.",
+    "Grave trinta segundos de teste e ouça com fone. Imagem simples passa. Som ruim faz a pessoa desistir."
+   ] },
+   { "titulo": "O formato que salva o arquivo", "texto": [
+    "Se a luz cair no meio da gravação, um MP4 comum pode se perder inteiro. O projeto recomenda gravar em MKV, que preserva o que já foi feito. As versões recentes também têm um MP4 híbrido, que se recupera de queda de energia.",
+    "Se gravou em MKV e precisa de MP4, o menu **Arquivo** tem uma opção de conversão. Em inglês, ela se chama **Remux Recordings**."
+   ] }
+  ],
+  "olho": "Imagem simples passa. Som ruim faz a pessoa desistir.",
+  "passos": [
+   "Baixe em [obsproject.com](https://obsproject.com/download) e aceite o assistente de configuração, que ajusta o programa ao seu computador.",
+   "No painel de fontes, clique em **+** e adicione a captura de tela.",
+   "Adicione a câmera como outra fonte e arraste para um canto.",
+   "Fale e confira se as barras do mixer se mexem.",
+   "Clique em **Iniciar gravação**."
+  ],
+  "cuidado": "O OBS só grava, não edita. Para cortar o começo e o fim, use o LosslessCut. Para montar o vídeo, o Shotcut.",
+  "fontes": [["Guia de início rápido", "https://obsproject.com/kb/quick-start-guide"], ["Formatos de gravação", "https://obsproject.com/kb/standard-recording-output-guide"], ["MP4 híbrido", "https://obsproject.com/kb/hybrid-mp4"]]
+ },
+ {
+  "repo": "ollama/ollama",
+  "titulo": "Uma IA que não conta para ninguém o que você perguntou",
+  "frase": "O Ollama baixa modelos abertos e roda no seu computador. A conversa fica nele.",
+  "abre": [
+   "Há textos que você não colaria num serviço da internet: um contrato em negociação, um exame, a mensagem difícil para alguém da família. Com um modelo local, eles não precisam sair da máquina.",
+   "O Ollama é um caminho curto até lá. Você instala, digita um comando com o nome do modelo e começa a conversar."
+  ],
+  "partes": [
+   { "titulo": "O que você ganha e o que perde", "texto": [
+    "Rodar no próprio computador é gratuito e sem limite de uso. A empresa afirma que não vê suas perguntas nem seus dados quando o modelo é local.",
+    "Em troca, os modelos que cabem num notebook são menores que os dos serviços pagos. Eles resumem, reescrevem e tiram dúvidas simples, mas erram mais em conta, em data e em assunto recente."
+   ] },
+   { "titulo": "Escolha pelo tamanho", "texto": [
+    "O `gemma3:1b` ocupa 806 MB. O `llama3.2:3b` tem 2 GB e lista o português entre os idiomas atendidos. O `qwen3:4b` tem 2,5 GB. Comece pelo do meio.",
+    "Quanto maior o modelo, mais memória ele pede e mais você espera. Se as respostas saírem devagar demais, desça um tamanho."
+   ] },
+   { "titulo": "Confira se é mesmo local", "texto": [
+    "O Ollama também oferece modelos que rodam nos servidores da empresa e pedem conta. Eles trazem `:cloud` no nome.",
+    "Se a ideia é privacidade, evite esses. Dá para desligar o recurso de vez criando a variável de ambiente `OLLAMA_NO_CLOUD` com o valor `1` e reiniciando o programa."
+   ] }
+  ],
+  "olho": "Modelo com :cloud no nome não roda no seu computador.",
+  "passos": [
+   "Instale por [ollama.com/download](https://ollama.com/download). Ele pede Windows 10 atualizado, macOS 14 ou Linux.",
+   "Abra o terminal e digite `ollama run llama3.2:3b`. Na primeira vez, ele baixa o modelo.",
+   "Escreva em português. Para sair, digite `/bye`.",
+   "Use `ollama ls` para ver os modelos instalados e `ollama rm llama3.2:3b` para apagar esse."
+  ],
+  "cuidado": "Ele responde com segurança até quando erra: confira antes de usar. Se preferir uma tela de chat em vez do terminal, instale também o Open WebUI.",
+  "fontes": [["Início rápido", "https://docs.ollama.com/quickstart"], ["Perguntas frequentes", "https://docs.ollama.com/faq"], ["Modelos na nuvem", "https://docs.ollama.com/cloud"], ["Preços", "https://ollama.com/pricing"]]
+ }
+]

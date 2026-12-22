@@ -1,0 +1,71 @@
+[
+ {
+  "numero": 1,
+  "data": "2026-12-21",
+  "capa": {
+   "repo": "localsend/localsend",
+   "nome": "LocalSend",
+   "area": "utilitarios"
+  },
+  "conhecer": [
+   "ONLYOFFICE/DesktopEditors",
+   "louislam/uptime-kuma",
+   "duckdb/duckdb"
+  ],
+  "kit": "estudos",
+  "alta": [
+   {
+    "repo": "BitterSecurity/Decepticon",
+    "ganho": 8514
+   },
+   {
+    "repo": "Leonxlnx/cinetic",
+    "ganho": 6203
+   },
+   {
+    "repo": "openai/plugins",
+    "ganho": 3891
+   },
+   {
+    "repo": "shanraisshan/claude-code-best-practice",
+    "ganho": 4857
+   },
+   {
+    "repo": "twobirdsfly/Hentai-Park",
+    "ganho": 9060
+   },
+   {
+    "repo": "Ray-lea/Argus",
+    "ganho": 11237
+   },
+   {
+    "repo": "google-gemini/gemini-skills",
+    "ganho": 2247
+   },
+   {
+    "repo": "deepseek-ai/3FS",
+    "ganho": 830
+   },
+   {
+    "repo": "mattpocock/skills",
+    "ganho": 7815
+   },
+   {
+    "repo": "magnitudedev/magnitude",
+    "ganho": 4335
+   },
+   {
+    "repo": "NousResearch/hermes-agent",
+    "ganho": 3412
+   },
+   {
+    "repo": "horizon-rust/horizon",
+    "ganho": 3261
+   },
+   {
+    "repo": "fastrepl/anarlog",
+    "ganho": 2079
+   }
+  ]
+ }
+]
