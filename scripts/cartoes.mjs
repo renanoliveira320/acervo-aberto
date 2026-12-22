@@ -16,10 +16,11 @@ const RAIZ = new URL('../', import.meta.url);
 const DIST = new URL('dist/', RAIZ);
 if (!existsSync(new URL('index.html', DIST))) throw new Error('Rode node scripts/montar.mjs antes: dist/ está vazio.');
 
-const [inicio, site, { areas }, avatares] = await Promise.all([
+const [inicio, site, { areas }, guia, avatares] = await Promise.all([
   readFile(new URL('index.html', DIST), 'utf8'),
   readFile(new URL('site.json', RAIZ), 'utf8').then(JSON.parse),
   readFile(new URL('dados/areas.json', RAIZ), 'utf8').then(JSON.parse),
+  readFile(new URL('dados/guia.json', RAIZ), 'utf8').then(JSON.parse),
   readdir(new URL('avatares/', DIST)),
 ]);
 const { projetos, programas, kits } = JSON.parse(inicio.match(/<script type="application\/json" id="dados">([\s\S]*?)<\/script>/)[1]);
@@ -38,6 +39,8 @@ const cartoes = [
   ['inicio', cartao('O melhor do GitHub, explicado em português', `${fixos.length} projetos em ${areas.length} áreas, com edição nova toda segunda-feira.`, '',
     blocos(4, Array.from({ length: 24 }, (_, i) => peca(modulos[(i * 5 + Math.floor(i / 4)) % modulos.length], (i * 3 + Math.floor(i / 4)) % 4))))],
   ['trocar', `<div class="trocar">${marca}<h1>O que você quer parar de pagar?</h1><p class="riscos">${programas.slice(0, 13).map((p, i) => `<span${[0, 2, 5, 7, 10].includes(i) ? ' class="sim"' : ''}>${esc(p.nome)}</span>`).join(' ')}</p></div>`],
+  ['comecar', cartao(guia.titulo, 'Do que é um repositório até enviar sua primeira melhoria a um projeto.', `Guia em ${guia.trilhas.reduce((s, t) => s + t.passos.length, 0)} passos, em português`,
+    blocos(3, guia.trilhas.flatMap((t, n) => t.passos.map((_, i) => peca(t.area, (i + n) % 4)))))],
   ...areas.map((a) => [`area-${a.id}`, cartao(a.nome, a.sobre, `${fixos.filter((r) => r.area === a.id).length} projetos explicados em português`, blocos(2, [0, 1, 3, 2, 0, 1].map((g) => peca(a.id, g))))]),
   ...kits.map((k) => [`kit-${k.id}`, cartao(k.titulo, k.frase, k.itens.map((i) => porSlug.get(i.slug).nome).join(', '),
     blocos(3, k.itens.flatMap((i, n) => { const r = porSlug.get(i.slug); return [peca(r.area, n % 4), logoGrande(r), peca(r.area, (n + 2) % 4)]; })))]),
@@ -152,7 +155,7 @@ try {
     comFonte &&= await avaliar(`Promise.all(['600 92px "Mona Sans"', '400 35px "Mona Sans"']).then((f) => Promise.all(f.map((x) => document.fonts.load(x)))).then((f) => f.every((x) => x.length > 0)).catch(() => false)`);
     for (let par; (par = fila.shift()); ) {
       const [nome, html] = par;
-      const linhas = nome === 'inicio' ? 6 : nome.startsWith('kit-') ? 5 : 3;
+      const linhas = nome === 'inicio' ? 6 : nome === 'comecar' || nome.startsWith('kit-') ? 5 : 3;
       if (!await avaliar(`mostrar(${JSON.stringify(html)}, ${linhas})`)) apertados.push(nome);
       const { data } = await pedir('Page.captureScreenshot', { format: 'png' }, sessionId);
       const png = Buffer.from(data, 'base64');

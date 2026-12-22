@@ -4,6 +4,7 @@
 import { readFile, writeFile, mkdir, readdir, rm, cp } from 'node:fs/promises';
 import '../src/comum.js';
 import '../src/azulejos.js';
+import { numerar, totalDePassos, trilhas, paginaDoGuia } from './guia.mjs';
 
 const { esc, apelido, NIVEIS, porExtenso, logo, linha, ficha, kit, parecidos, juntar } = globalThis.Acervo;
 const { moldes, peca, faixa, painel, areas: comModulo } = globalThis.Azulejos;
@@ -12,9 +13,9 @@ const texto = (c) => readFile(new URL(c, RAIZ), 'utf8');
 const json = async (c) => JSON.parse(await texto(c));
 const previa = process.argv.includes('--previa');
 
-const [{ areas, metas }, repos, novidades, bloqueados, metricas, historico, listaProgramas, listaKits, site, css, js, comum, azulejos] = await Promise.all([
+const [{ areas, metas }, repos, novidades, bloqueados, metricas, historico, listaProgramas, listaKits, guiaEscrito, site, css, js, comum, azulejos] = await Promise.all([
   json('dados/areas.json'), json('dados/repos.json'), json('dados/novidades.json'), json('dados/bloqueados.json'),
-  json('dados/metricas.json'), json('dados/historico.json'), json('dados/programas.json'), json('dados/kits.json'), json('site.json'),
+  json('dados/metricas.json'), json('dados/historico.json'), json('dados/programas.json'), json('dados/kits.json'), json('dados/guia.json'), json('site.json'),
   texto('src/estilo.css'), texto('src/app.js'), texto('src/comum.js'), texto('src/azulejos.js'),
 ]);
 // No GitHub, a rotina informa o endereço do site. O de site.json, se preenchido, vale mais.
@@ -55,6 +56,8 @@ const daArea = (id) => fixos.filter((r) => r.area === id).sort((a, b) => b.estre
 
 const [ano, mes, dia] = metricas.edicao.split('-').map(Number);
 const edicao = new Date(Date.UTC(ano, mes - 1, dia)).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+const guia = numerar(guiaEscrito);
 
 /* imagens dos donos dos projetos */
 const arquivos = await readdir(new URL('dados/avatares/', RAIZ));
@@ -121,13 +124,22 @@ const dados = {
   kits: kits.map(({ id, nome, titulo, frase, itens }) => ({ id, nome, titulo, frase, itens: itens.map(({ r, papel }) => ({ slug: r.slug, papel })) })),
 };
 
-const secaoTrocar = (h = 'h2') => `<section class="trocar" id="trocar"><div class="miolo">
-  <${h}>O que você quer parar de pagar?</${h}>
-  <p>Risque os programas que você usa e veja o que colocar no lugar.</p>
-  <div class="riscos" role="group" aria-label="Programas pagos">${programas.map((p) => `<button type="button" aria-pressed="false" data-programa="${p.id}"><span>${esc(p.nome)}</span></button>`).join('')}</div>
-  <div class="saldo" id="saldo" hidden><a href="#trocas" id="quantos" role="status"></a><button class="salvar" type="button" data-salvar-todos="">Salvar todos</button><button class="salvar" type="button" data-partilhar="trocas">Compartilhar</button><button class="salvar" type="button" id="limpar-riscos">Limpar</button></div>
-  <ul class="brancas" id="trocas"></ul>
-  <p class="ressalva" id="ressalva" hidden>Os que pedem servidor podem ter custo de hospedagem, e alguns oferecem um plano pago opcional.</p>
+// Cada programa pago é um azulejo cru. Ao ser trocado, ele vira e mostra o substituto, pintado com o desenho da área.
+const NA_INICIAL = 24;
+const azulejoDeTroca = (p, i) => {
+  const desenho = peca(p.por[0].area, (i * 3 + Math.floor(i / 6)) % 4);
+  return `<button type="button" class="virar" aria-pressed="false" data-programa="${p.id}" style="--d:${(i % 6) + Math.floor(i / 6)}"><span>
+    <span class="face az cru">${desenho}<b>${esc(p.nome)}</b></span>
+    <span class="face verso" aria-hidden="true">${desenho}<span><s>${esc(p.nome)}</s><b>${esc(juntar(p.por.map((r) => r.nome), 'disjunction'))}</b></span></span></span></button>`;
+};
+// Peças de enfeite completam a última fileira (6 por linha no computador, 3 no celular).
+const enfeites = Array.from({ length: (6 - (programas.length % 6)) % 6 }, (_, i) => `<span class="enfeite" aria-hidden="true">${peca('jogos', i)}</span>`).join('');
+const secaoTrocar = (h = 'h2', curta = true) => `<section class="trocar" id="trocar"><div class="miolo">
+  <header><${h}>O que você quer parar de pagar?</${h}><p>Escolha os programas que você usa. O azulejo vira e mostra o que colocar no lugar.</p></header>
+  <div class="parede${curta && programas.length > NA_INICIAL ? ' curta' : ''}" id="parede"><div role="group" aria-label="Programas pagos">${programas.map(azulejoDeTroca).join('')}${enfeites}</div>
+    ${curta && programas.length > NA_INICIAL ? `<button class="salvar" type="button" id="todos-programas">Ver os ${programas.length} programas</button>` : ''}</div>
+  <div class="saldo" id="saldo" hidden><p role="status"><a href="#trocas" id="quantos"></a> <span id="ultima"></span></p><button class="salvar" type="button" data-salvar-todos="">Salvar todos</button><button class="salvar" type="button" data-partilhar="trocas">Compartilhar</button><button class="salvar" type="button" id="limpar-riscos">Desfazer</button></div>
+  <div class="trocas"><ol id="trocas"></ol><p id="ressalva" hidden>Os que pedem servidor podem ter custo de hospedagem, e alguns oferecem um plano pago opcional.</p></div>
 </div></section>`;
 
 const linkKit = (k, base) => (previa ? `#kit-${k.id}` : `${base}kit/${k.id}/`);
@@ -147,8 +159,9 @@ const maior = alta[0]?.ganho ?? 1;
 const VISIVEIS = 6;
 const blocoArea = (a, link, h = 'h2') => `${faixa(a.id, 24)}<header><${h}>${esc(a.nome)}</${h}><p>${esc(a.sobre)}</p></header>${ordenados[a.id].map((r) => linha(r, link)).join('')}`;
 
+const doGuia = (base) => (previa ? '#iniciantes' : `${base}comecar/`);
 const inicio = (link) => `
-<header class="topo miolo" id="inicio">${marca('')}<nav aria-label="Principal"><a href="#trocar">Parar de pagar</a><a href="#em-alta">Em alta</a><a href="#kits">Kits</a><a href="#catalogo">Catálogo</a><a href="#catalogo" data-buscar>Buscar</a></nav>${botaoSalvos}</header>
+<header class="topo miolo" id="inicio">${marca('')}<nav aria-label="Principal"><a href="${doGuia('')}">Iniciantes</a><a href="#trocar">Parar de pagar</a><a href="#em-alta">Em alta</a><a href="#kits">Kits</a><a href="#catalogo">Catálogo</a><a href="#catalogo" data-buscar>Buscar</a></nav>${botaoSalvos}</header>
 <main class="abertura">
   <div class="fala"><h1>O melhor do GitHub, explicado em português</h1>
     <p>${fixos.length} projetos em ${areas.length} áreas. Cada um diz o que faz, para que serve e quando não vale a pena. Edição de ${edicao}, renovada toda segunda-feira.</p>
@@ -166,9 +179,14 @@ ${secaoTrocar()}
   ${alta.length > VISIVEIS ? `<button class="botao claro mais" type="button" id="mais-alta">Ver mais ${alta.length - VISIVEIS}</button>` : ''}</div>
 </div></section>
 
+<section class="iniciantes"><div class="miolo">
+  <header><h2>Nunca usou o GitHub?</h2><p>Aprenda do zero em ${totalDePassos(guia)} passos, em português. A cada passo feito, um azulejo é pintado.</p><a class="botao" href="${doGuia('')}">Começar do zero</a></header>
+  ${trilhas(guia, (t) => (previa ? `#t-${t.id}` : `comecar/#t-${t.id}`))}
+</div></section>
+
 <section class="pergunta" id="indicacao" aria-label="Indicação"><div class="miolo">
   <p class="frase"><label for="perfil">Eu</label> <select id="perfil"><option value="1">nunca programei</option><option value="2">me viro com tecnologia</option><option value="3">sei programar</option></select> <label for="meta">e quero</label> <select id="meta">${metas.map((m) => `<option value="${m.id}"${m.id === 'video' ? ' selected' : ''}>${esc(m.texto)}</option>`).join('')}</select></p>
-  <ul class="brancas" id="indicados" aria-live="polite"></ul>
+  <ul class="sugestoes" id="indicados" aria-live="polite"></ul>
 </div></section>
 
 <section class="kits miolo" id="kits"><header><h2>Kits prontos</h2><p>Projetos que funcionam bem juntos, escolhidos por perfil.</p></header>
@@ -195,10 +213,10 @@ const gravar = async (caminho, conteudo) => {
 };
 
 const tituloInicio = previa ? site.nome : `${site.nome}: o melhor do GitHub, explicado em português`;
-await gravar('index.html', pagina({ titulo: tituloInicio, descricao: site.descricao, corpo: inicio }));
+await gravar('index.html', pagina({ titulo: tituloInicio, descricao: site.descricao, corpo: previa ? (link) => `<div data-vista>${inicio(link)}</div><div data-vista hidden><header class="topo miolo">${marca('')}<nav aria-label="Principal"><a href="#trocar">Parar de pagar</a><a href="#em-alta">Em alta</a><a href="#kits">Kits</a><a href="#catalogo">Catálogo</a></nav>${botaoSalvos}</header>${paginaDoGuia(guia)}</div>` : inicio }));
 
 if (!previa) {
-  const topoInterno = (base) => `<header class="topo miolo">${marca(base)}<nav aria-label="Principal"><a href="${base}trocar/">Parar de pagar</a><a href="${base}#em-alta">Em alta</a><a href="${base}#kits">Kits</a><a href="${base}#catalogo">Catálogo</a></nav>${botaoSalvos}</header>`;
+  const topoInterno = (base) => `<header class="topo miolo">${marca(base)}<nav aria-label="Principal"><a href="${doGuia(base)}">Iniciantes</a><a href="${base}trocar/">Parar de pagar</a><a href="${base}#em-alta">Em alta</a><a href="${base}#kits">Kits</a><a href="${base}#catalogo">Catálogo</a></nav>${botaoSalvos}</header>`;
   const tarefas = projetos.map((r) => {
     const base = '../../';
     const perto = parecidos(r, fixos), alternativa = alternativaA(r);
@@ -225,15 +243,19 @@ if (!previa) {
   }));
   tarefas.push(gravar('trocar/index.html', pagina({
     titulo: `Alternativas gratuitas a programas pagos | ${site.nome}`, descricao: `O que usar no lugar de ${juntar(programas.slice(0, 6).map((p) => p.nome))} e outros ${programas.length - 6} programas, explicado em português.`, base: '../', caminho: 'trocar/', cartao: 'trocar',
-    corpo: (link) => `${topoInterno('../')}<main>${secaoTrocar('h1')}<section class="todas miolo"><h2>Todas as trocas</h2><dl>${programas.map((p) => `<div><dt>${esc(p.nome)}</dt><dd>${p.por.map((r) => `<p><a href="${esc(link(r))}" data-abrir="${r.slug}">${esc(r.nome)}</a> ${esc(r.resumo)}</p>`).join('')}</dd></div>`).join('')}</dl></section></main>`,
+    corpo: (link) => `${topoInterno('../')}<main>${secaoTrocar('h1', false)}<section class="todas miolo"><h2>Todas as trocas</h2><dl>${programas.map((p) => `<div><dt>${esc(p.nome)}</dt><dd>${p.por.map((r) => `<p><a href="${esc(link(r))}" data-abrir="${r.slug}">${esc(r.nome)}</a> ${esc(r.resumo)}</p>`).join('')}</dd></div>`).join('')}</dl></section></main>`,
+  })));
+  tarefas.push(gravar('comecar/index.html', pagina({
+    titulo: `Como usar o GitHub e o Git, passo a passo | ${site.nome}`, descricao: `Guia em português para quem nunca usou o GitHub: baixar programas, criar o primeiro repositório, publicar uma página e usar o Git no computador, em ${totalDePassos(guia)} passos.`, base: '../', caminho: 'comecar/', cartao: 'comecar',
+    corpo: () => `${topoInterno('../')}${paginaDoGuia(guia)}`,
   })));
   tarefas.push(gravar('estilo.css', css), gravar('avatares.css', cssImagens), gravar('app.js', js), gravar('comum.js', comum), gravar('azulejos.js', azulejos), gravar('.nojekyll', ''),
     cp(new URL('dados/avatares/', RAIZ), new URL('avatares/', saida), { recursive: true }));
   if (URL_SITE) {
-    const paginas = ['', 'trocar/', ...kits.map((k) => `kit/${k.id}/`), ...projetos.map((r) => `repo/${r.slug}/`), ...areas.map((a) => `area/${a.id}/`)];
+    const paginas = ['', 'comecar/', 'trocar/', ...kits.map((k) => `kit/${k.id}/`), ...projetos.map((r) => `repo/${r.slug}/`), ...areas.map((a) => `area/${a.id}/`)];
     tarefas.push(gravar('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paginas.map((p) => `<url><loc>${URL_SITE}/${p}</loc><lastmod>${metricas.edicao}</lastmod></url>`).join('')}</urlset>`));
     tarefas.push(gravar('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${URL_SITE}/sitemap.xml\n`));
   }
   await Promise.all(tarefas);
 }
-console.log(`${previa ? 'Prévia' : 'Site'} da edição de ${edicao}: ${fixos.length} projetos, ${alta.length} em alta${previa ? '' : `, ${2 + kits.length + projetos.length + areas.length} páginas`}.`);
+console.log(`${previa ? 'Prévia' : 'Site'} da edição de ${edicao}: ${fixos.length} projetos, ${alta.length} em alta${previa ? '' : `, ${3 + kits.length + projetos.length + areas.length} páginas`}.`);
