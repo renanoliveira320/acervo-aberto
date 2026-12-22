@@ -69,10 +69,120 @@ code { padding: .12em .36em; border-radius: 2px; background: var(--leve); font: 
 .guardados { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--tinta); border-radius: 2px; background: none; font-weight: 600; cursor: pointer; white-space: nowrap }
 .guardados:hover { background: var(--tinta); color: var(--fundo) }
 
-/* abertura: cada azulejo é um projeto */
+/* capa da semana: o fundo muda com a área do projeto, e o painel é desenhado a partir do número da edição */
+.capa, .mini { --fundo: var(--campo); --tinta: #fff; --tinta2: #cdd8f3; --linha: #ffffff59; --azul: #fff; background: var(--fundo); color: var(--tinta) }
+.capa.t1, .mini.t1 { --fundo: var(--noite); --tinta2: #b6bed0 }
+.capa.t2, .mini.t2 { --fundo: #bccbe8; --tinta: #14171f; --tinta2: #37415a; --linha: #14171f59; --azul: #14171f }
+.sinal { display: grid; grid-template-columns: 16px 16px; margin-right: 14px }
+.capa .topo nav { margin-right: auto }
+.capa.folha .topo nav { margin-right: 0 }
+.nome { font-stretch: 125%; font-weight: 700; line-height: .92; letter-spacing: -.045em; white-space: nowrap }
+.capa .miolo { container-type: inline-size }
+.capa .nome { font-size: 13.5cqi }
+.mote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 32px; margin-top: 22px; font-size: 1.05rem; font-weight: 500 }
+.frente { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 28px; padding-left: max(clamp(16px, 4vw, 48px), (100% - 1240px) / 2) }
+.frente .fala { grid-row: auto; justify-content: flex-start; padding-block: 0 32px }
+.frente > .arte { align-self: end }
+.folha .frente { margin-top: 12px }
+.folha .fala { justify-content: center }
+.folha .fala .data { color: var(--tinta); font-size: 1rem; font-weight: 500 }
+:is(.mote, .data) a { text-decoration-color: var(--linha); text-decoration-thickness: 1px; text-underline-offset: 5px }
+:is(.mote, .data) a:hover { text-decoration-color: currentColor }
+.frente .fala :is(h1, h2) { font-size: clamp(2rem, 3.5vw, 3.3rem) }
+.frente .fala h2 a { text-decoration: none }
+.frente .fala h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em }
+.capa .botao { align-self: flex-start; margin-top: 26px; border-color: var(--tinta); background: var(--tinta); color: var(--fundo) }
+.capa .botao:hover { background: none; color: var(--tinta) }
+.chamadas { display: grid; gap: 10px; margin-top: auto; padding-top: 28px }
+.chamadas li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; font-weight: 500; line-height: 1.35 }
+.chamadas a { text-decoration: none }
+.chamadas a::after { content: ""; position: absolute; inset: 0 }
+.chamadas li:hover a { text-decoration: underline; text-underline-offset: 4px }
+.chamadas li:hover .peca { rotate: calc((var(--g) + 1) * 90deg) }
+.arte { align-self: start; display: grid; grid-template: repeat(var(--r), minmax(0, 1fr)) / repeat(var(--c), minmax(0, 1fr)); gap: 1px; aspect-ratio: var(--c) / var(--r); overflow: hidden }
+.arte > span { overflow: hidden }
+.arte .peca { height: 100% }
+.capa .arte .peca { animation: assentar .9s var(--suave) backwards; animation-delay: calc(var(--d) * 45ms) }
+.arte > span:hover .peca { rotate: calc((var(--g) + 1) * 90deg) }
+
+/* capa pequena, como a de uma revista na banca */
+.mini { container-type: inline-size; display: flex; flex-direction: column; aspect-ratio: 2 / 3; text-decoration: none }
+.mini .nome { padding: 6.5cqi 6cqi 0; font-size: 11.8cqi }
+.mini .data { padding: 2.4cqi 6cqi 0; font-size: max(4cqi, .72rem); font-weight: 500 }
+.mini b { flex: 1; min-height: 0; overflow: hidden; padding: 4.5cqi 6cqi 3cqi; font-size: 7.4cqi; font-stretch: 108%; font-weight: 600; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance }
+.mini .arte { align-self: stretch }
+.mini:hover .peca { rotate: calc((var(--g) + 1) * 90deg) }
+.capas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 32px }
+
+/* para conhecer */
+.conhecer { padding-top: clamp(56px, 7vw, 100px) }
+.conhecer header p { margin-top: 10px; color: var(--tinta2); font-size: 1.05rem }
+.conhecer ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 40px; margin-top: 34px }
+.conhecer li { position: relative }
+.conhecer li:hover .peca { rotate: calc((var(--g) + 1) * 90deg) }
+.conhecer li:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+.quem { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; margin: 20px 0 14px }
+.quem .logo { width: 56px }
+.quem h3 { font-size: 1.5rem; font-stretch: 112%; line-height: 1.15; letter-spacing: -.01em }
+.quem h3 a { text-decoration: none }
+.quem h3 a::after { content: ""; position: absolute; inset: 0 }
+.quem .nivel { margin-top: 5px; color: var(--tinta2) }
+.conhecer .forte { font-size: 1.1rem; font-weight: 600; line-height: 1.4 }
+.conhecer .forte + p { margin-top: 6px }
+
+/* matéria */
+.materia { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px clamp(40px, 7vw, 112px); align-items: start; padding-top: clamp(40px, 6vw, 80px) }
+.materia article { max-width: 70ch; font-size: 1.125rem; line-height: 1.68 }
+.materia article p + p { margin-top: 1em }
+.materia article a { text-decoration-color: var(--azul); text-underline-offset: 4px }
+.abertura-texto p:first-child { font-size: clamp(1.3rem, 1.9vw, 1.55rem); font-weight: 500; line-height: 1.45; letter-spacing: -.005em; text-wrap: pretty }
+.materia section { margin-top: 48px }
+.materia article > section:first-child { margin-top: 0 }
+.materia section h2 { margin-bottom: 14px; font-size: clamp(1.5rem, 2.3vw, 1.85rem) }
+.materia .olho { margin: 56px 0; padding-left: 28px; border-left: 12px solid var(--azul); font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-stretch: 112%; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance }
+.materia .fazer { margin-top: 0 }
+.materia .fazer li { padding-bottom: 16px }
+.materia .evite { margin-top: 40px; padding: 24px 28px 26px }
+.materia .evite h3 { font-size: 1.2rem }
+.materia .fontes { margin-top: 32px }
+.sobre { position: sticky; top: 24px }
+.sobre h2 { margin-top: 18px; font-size: 1.6rem }
+.sobre h2 + p { margin-top: 8px }
+.sobre .acoes { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px }
+.sobre .acoes .botao { flex: 1 0 100%; justify-content: center }
+.sobre dl { display: grid; gap: 12px; margin-top: 26px }
+.sobre dt { color: var(--tinta2); font-size: .9rem }
+.sobre dd { font-weight: 600 }
+.materia ~ .conhecer { margin-top: clamp(56px, 7vw, 100px); border-top: 1px solid var(--linha) }
+.materia ~ .kits { padding-top: 0 }
+.vizinhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 40px; padding-top: 28px; border-top: 1px solid var(--linha) }
+.vizinhas a { text-decoration: none }
+.vizinhas span { display: block; color: var(--tinta2) }
+.vizinhas b { font-size: 1.2rem; font-weight: 600; line-height: 1.3 }
+.vizinhas a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+
+/* arquivo de edições */
+.arquivo { padding-top: clamp(20px, 3vw, 44px) }
+.arquivo h1 { font-size: clamp(2.3rem, 5vw, 4rem) }
+.frase-guia { margin-top: 14px; color: var(--tinta2); font-size: 1.15rem }
+.ultima { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; margin: 44px 0 88px }
+.ultima h2 { font-size: clamp(1.9rem, 3.4vw, 3rem) }
+.ultima h2 a { text-decoration: none }
+.ultima h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em }
+.ultima h2 + p { max-width: 36em; margin-top: 16px; font-size: 1.15rem; color: var(--tinta2) }
+.ultima h3 { margin-top: 30px }
+.ultima .botao { margin-top: 26px }
+.guardadas { margin-top: clamp(72px, 9vw, 120px); padding-block: clamp(48px, 6vw, 80px); background: var(--leve) }
+.guardadas header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: end }
+.guardadas header p { grid-column: 1; max-width: 40em; color: var(--tinta2); font-size: 1.1rem; text-wrap: pretty }
+.guardadas header .botao { grid-area: 1 / 2 / span 2 }
+.guardadas + .rodape, .guardadas ~ .rodape { margin-top: 0 }
+
+/* o catálogo num painel: cada azulejo é um projeto */
+.abertura { margin-top: clamp(56px, 7vw, 100px) }
 .abertura { display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); padding-left: max(clamp(16px, 4vw, 48px), (100% - 1240px) / 2) }
 .fala { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; padding: 28px clamp(24px, 4vw, 64px) 28px 0 }
-.fala h1 { font-size: clamp(2.1rem, 4vw, 3.5rem) }
+.fala :is(h1, h2) { font-size: clamp(2.1rem, 4vw, 3.5rem) }
 .fala p { max-width: 34em; margin-top: 20px; font-size: 1.1rem; color: var(--tinta2) }
 .fala .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px }
 .muro { align-self: start; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: var(--rejunte); border-top: 1px solid var(--rejunte) }
@@ -145,6 +255,19 @@ code { padding: .12em .36em; border-radius: 2px; background: var(--leve); font: 
 /* kits */
 .kits { padding-block: clamp(56px, 7vw, 100px) }
 .kits > header p { margin-top: 10px; color: var(--tinta2); font-size: 1.05rem }
+.da-semana { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 76px); align-items: start }
+.da-semana header p { margin-top: 10px; font-size: 1.1rem; color: var(--tinta2); text-wrap: pretty }
+.da-semana .acoes { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 24px }
+.da-semana .salvar { color: var(--tinta) }
+.da-semana ul { display: grid; gap: 1px }
+.da-semana li { position: relative; display: grid; grid-template-columns: 88px 48px minmax(0, 1fr); gap: 0 20px; align-items: center }
+.da-semana h3 { font-size: 1.2rem }
+.da-semana h3 a { text-decoration: none }
+.da-semana h3 a::after { content: ""; position: absolute; inset: 0 }
+.da-semana li:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+.da-semana li:hover .peca { rotate: calc((var(--g) + 1) * 90deg) }
+.outros { margin-top: 72px; font-size: 1.5rem }
+.outros + .grade-kits { grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 40px 28px; margin-top: 24px }
 .grade-kits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 40px; margin-top: 36px }
 .grade-kits li { position: relative }
 .grade-kits h3 { font-size: 1.3rem }
@@ -173,8 +296,8 @@ code { padding: .12em .36em; border-radius: 2px; background: var(--leve); font: 
 .sugestoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); margin-top: 52px }
 .sugestoes li { position: relative; animation: surgir .45s var(--suave) backwards; animation-delay: calc(var(--i) * 80ms) }
 @keyframes surgir { from { opacity: 0; clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
-.sugestoes .par { display: grid; grid-template-columns: repeat(3, 72px); --t-azul: #0f2768; --t-grafite: #0b0e15 }
-.sugestoes .logo { width: 72px; border: 0; background-size: 68%; background-repeat: no-repeat }
+.sugestoes .par { display: grid; grid-template-columns: repeat(3, minmax(0, 72px)); --t-azul: #0f2768; --t-grafite: #0b0e15 }
+.sugestoes .logo { width: 100%; border: 0; background-size: 68%; background-repeat: no-repeat }
 .sugestoes h3 { margin-top: 20px; font-size: 1.5rem; font-stretch: 112%; letter-spacing: -.01em }
 .sugestoes h3 a { text-decoration: none }
 .sugestoes h3 a::after, .subida h3 a::after, .linha h3 a::after { content: ""; position: absolute; inset: 0 }
@@ -399,7 +522,17 @@ dialog::backdrop { background: #060a18a6; animation: escurecer .42s }
   .topo nav { gap: 18px }
   html { scroll-padding-top: 132px }
   .abertura { display: flex; flex-direction: column; padding-left: 0 }
-  .fala { padding: 20px clamp(16px, 4vw, 48px) 32px }
+  .abertura .fala { padding: 20px clamp(16px, 4vw, 48px) 32px }
+  .frente { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .conhecer ul { gap: 24px }
+  .quem { grid-template-columns: 40px minmax(0, 1fr); gap: 12px }
+  .quem .logo { width: 40px }
+  .quem h3 { font-size: 1.2rem; font-stretch: 100% }
+  .capas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px }
+  .materia, .da-semana, .ultima { grid-template-columns: minmax(0, 1fr) }
+  .sobre { position: static; padding-top: 32px; border-top: 1px solid var(--linha) }
+  .sobre .acoes .botao { flex: none }
+  .ultima .mini { max-width: 380px }
   .muro { align-self: stretch }
   .legenda { padding: 14px clamp(16px, 4vw, 48px); min-height: 100px }
   .trocar { margin-top: 0 }
@@ -422,12 +555,25 @@ dialog::backdrop { background: #060a18a6; animation: escurecer .42s }
 }
 @media (max-width: 780px) {
   .topo nav { display: none }
+  .sinal { margin-right: auto }
+}
+@media (max-width: 720px) {
+  .parede > div { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
 @media (max-width: 640px) {
-  .sugestoes, .grade-kits, .rodape .miolo, .palavras dl, .mapa, .trilhas, .iniciantes header { grid-template-columns: minmax(0, 1fr) }
+  .sugestoes, .grade-kits, .conhecer ul, .guardadas header, .outros + .grade-kits, .rodape .miolo, .palavras dl, .mapa, .trilhas, .iniciantes header { grid-template-columns: minmax(0, 1fr) }
   .todas dl > div { grid-template-columns: minmax(0, 1fr) }
-  .parede > div { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-  .iniciantes header .botao { grid-area: auto; justify-self: start; margin-top: 12px }
+  .frente { grid-template-columns: minmax(0, 1fr); padding-left: 0 }
+  .frente .fala { padding: 0 clamp(16px, 4vw, 48px) 36px }
+  .conhecer ul { gap: 40px }
+  .quem { grid-template-columns: 56px minmax(0, 1fr); gap: 16px }
+  .quem .logo { width: 56px }
+  .quem h3 { font-size: 1.5rem; font-stretch: 112% }
+  .da-semana li { grid-template-columns: 64px 40px minmax(0, 1fr); gap: 0 14px }
+  .da-semana .logo { width: 40px }
+  .capas { gap: 16px }
+  .materia .olho { margin-block: 44px; padding-left: 20px; border-left-width: 8px }
+  :is(.iniciantes, .guardadas) header .botao { grid-area: auto; justify-self: start; margin-top: 12px }
   .passo { grid-template-columns: 36px minmax(0, 1fr); gap: 0 16px }
   .passo > div > :not(h3, .az), .passo > div > h3 + p { margin-left: -52px }
   .passo h3 { min-height: 36px }

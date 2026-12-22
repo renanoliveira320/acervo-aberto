@@ -67,18 +67,20 @@
   /* compartilhar: no celular abre o menu do aparelho, no computador copia */
   let riscados = [];
   const endereco = (caminho) => (previa ? '' : new URL(base + caminho, location.href.split(/[?#]/)[0]).href);
-  function oQuePartilhar(oque) {
+  function oQuePartilhar(botao) {
+    const oque = botao.dataset.partilhar;
     if (oque === 'trocas') {
       const linhas = riscados.map((p) => `${p.nome}: ${juntar(p.por.map((s) => porSlug.get(s).nome))}`);
       return { texto: `O que quero parar de pagar, e o que vou usar no lugar:\n${linhas.join('\n')}`, url: endereco(`trocar/?p=${riscados.map((p) => p.id).join(',')}`) };
     }
+    if (oque.startsWith('edicao-')) return { texto: botao.dataset.texto, url: endereco(`edicao/${oque.slice(7)}/`) };
     const k = kitPorHash.get(oque);
     if (k) return { texto: `${k.titulo}: ${juntar(k.itens.map(({ r }) => r.nome))}.`, url: endereco(`kit/${k.id}/`) };
     const r = porSlug.get(oque);
     return { texto: `${r.nome}: ${r.resumo}`, url: endereco(`repo/${r.slug}/`) || `https://github.com/${r.repo}` };
   }
   async function partilhar(botao) {
-    const { texto, url } = oQuePartilhar(botao.dataset.partilhar);
+    const { texto, url } = oQuePartilhar(botao);
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       try { await navigator.share({ text: texto, ...(url && { url }) }); return; } catch (erro) { if (erro.name === 'AbortError') return; }
     }
