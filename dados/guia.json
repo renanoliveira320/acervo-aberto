@@ -1,0 +1,312 @@
+{
+  "titulo": "GitHub do zero",
+  "frase": "Do que é um repositório até enviar sua primeira melhoria a um projeto. Siga na ordem ou vá direto ao que precisa: cada passo já serve para alguma coisa.",
+  "trilhas": [
+    {
+      "id": "entender",
+      "nome": "Entender e baixar",
+      "frase": "Sem conta e sem instalar nada.",
+      "area": "seguranca",
+      "passos": [
+        {
+          "titulo": "Saiba o que é Git e o que é GitHub",
+          "texto": "**Git** é um programa que guarda o histórico de uma pasta: o que mudou, quando e quem mudou. Se algo der errado, você volta a uma versão anterior. **GitHub** é um site que guarda essas pastas na internet, para você abrir de qualquer lugar e trabalhar com outras pessoas.",
+          "blocos": [
+            { "tipo": "nota", "titulo": "Um não depende do outro", "texto": "Dá para usar o GitHub só pelo navegador, sem instalar o Git. E dá para usar o Git no seu computador sem nunca publicar nada. A pasta com histórico tem um nome que você vai ver em todo lugar: **repositório**." }
+          ]
+        },
+        {
+          "titulo": "Leia a página de um projeto",
+          "texto": "Toda página de projeto tem as mesmas partes. Clique em cada uma para saber o que ela conta.",
+          "blocos": [
+            {
+              "tipo": "mapa",
+              "partes": [
+                { "id": "nome", "rotulo": "dono / projeto", "texto": "O nome vem sempre com o dono na frente. Confira o dono antes de baixar: existem cópias com nome parecido." },
+                { "id": "estrelas", "rotulo": "Star 12 mil", "texto": "Quantas pessoas marcaram o projeto. Estrela mostra popularidade, não qualidade nem segurança." },
+                { "id": "issues", "rotulo": "Issues", "texto": "Onde as pessoas relatam problemas e fazem pedidos. Muitos relatos recentes sem resposta são um mau sinal." },
+                { "id": "arquivos", "rotulo": "Arquivos", "texto": "A pasta do projeto. Ao lado de cada arquivo aparece quando ele mudou pela última vez. Se tudo tem anos, o projeto pode estar parado." },
+                { "id": "readme", "rotulo": "README", "texto": "A apresentação do projeto. Comece por aqui: costuma dizer o que ele faz, como instalar e como usar." },
+                { "id": "licenca", "rotulo": "License", "texto": "O que você pode fazer com o código. Sem licença, ver o código não dá direito de usar: os direitos continuam com o autor." },
+                { "id": "releases", "rotulo": "Releases", "texto": "As versões prontas para baixar. É aqui que quase sempre está o programa que você quer instalar." }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Baixe um programa sem se confundir",
+          "texto": "O botão verde **Code** baixa o código, não o programa pronto. Para instalar algo, o caminho é outro.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "Na página do projeto, clique em **Releases**, na coluna da direita. No celular, ela fica mais abaixo.",
+                "Abra a versão marcada como **Latest**, que é a mais recente.",
+                "Em **Assets**, escolha o arquivo do seu sistema: `.exe` ou `.msi` no Windows, `.dmg` no Mac, `.AppImage`, `.deb` ou `.rpm` no Linux.",
+                "Ignore **Source code (zip)**. É o código de novo."
+              ]
+            },
+            { "tipo": "nota", "titulo": "Se o Windows avisar que não conhece o programa", "texto": "Isso acontece com programas pequenos, mas também com programas falsos. Só continue se você chegou pelo repositório oficial. Se o projeto não tem Releases, o README ou o site oficial explica como instalar." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "criar",
+      "nome": "Criar o seu, pelo navegador",
+      "frase": "Conta, primeiro repositório e uma página no ar.",
+      "area": "ia",
+      "passos": [
+        {
+          "titulo": "Crie sua conta",
+          "texto": "A conta gratuita basta para tudo o que está neste guia.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "Abra [github.com/signup](https://github.com/signup) e siga as telas. Se preferir, use **Continue with Google**.",
+                "Escolha com calma o nome de usuário: ele aparece no endereço dos seus projetos.",
+                "Confirme o e-mail pela mensagem que o GitHub mandar.",
+                "Clique na sua foto, depois em **Settings** e **Password and authentication**, e ligue a verificação em duas etapas."
+              ]
+            },
+            { "tipo": "nota", "titulo": "Esconda seu e-mail antes de publicar", "texto": "Toda mudança que você publica leva um e-mail junto, e ele fica visível no histórico. Em **Settings**, **Emails**, ligue **Keep my email addresses private**. O GitHub passa a usar um endereço que não recebe mensagens." }
+          ]
+        },
+        {
+          "titulo": "Crie seu primeiro repositório",
+          "texto": "Use um nome de teste, como `meu-projeto`. Dá para apagar depois.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "No alto da página, clique no **+** e em **New repository**.",
+                "Em **Repository name**, escreva o nome, sem espaços nem acentos.",
+                "Em **Choose visibility**, escolha **Public**, que qualquer pessoa vê, ou **Private**, só você e quem você convidar.",
+                "Ligue **Add README**, para o repositório já nascer com um arquivo.",
+                "Clique em **Create repository**."
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Grave sua primeira mudança",
+          "texto": "Gravar uma mudança se chama **commit**. É uma foto do projeto naquele momento, com um recado seu dizendo o que mudou.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "Abra o arquivo **README.md** e clique no lápis.",
+                "Escreva uma linha sobre o projeto.",
+                "Clique em **Commit changes...**, no alto.",
+                "Em **Commit message**, conte o que você fez, como “Explica para que serve o projeto”.",
+                "Confirme em **Commit changes**."
+              ]
+            },
+            { "tipo": "nota", "titulo": "Para mandar arquivos do computador", "texto": "Na página do repositório, clique em **Add file** e em **Upload files**. Pelo navegador, cada arquivo pode ter até 25 MB." }
+          ]
+        },
+        {
+          "titulo": "Coloque uma página no ar",
+          "texto": "O GitHub publica sites simples de graça, num serviço chamado **GitHub Pages**. Na conta gratuita, o repositório precisa ser público.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "No repositório, clique em **Add file** e em **Create new file**.",
+                "Dê o nome `index.html`, cole o código abaixo e grave com **Commit changes...**."
+              ]
+            },
+            { "tipo": "codigo", "texto": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<meta charset=\"utf-8\">\n<title>Minha página</title>\n<h1>Olá!</h1>\n<p>Esta página está no ar pelo GitHub.</p>\n</html>" },
+            {
+              "tipo": "passos",
+              "continua": 3,
+              "itens": [
+                "Abra **Settings** e, na coluna da esquerda, **Pages**.",
+                "Em **Source**, deixe **Deploy from a branch**. Em **Branch**, escolha `main` e clique em **Save**.",
+                "Espere alguns minutos e abra `seu-usuario.github.io/meu-projeto`."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computador",
+      "nome": "Usar o Git no computador",
+      "frase": "Os poucos comandos que resolvem quase tudo.",
+      "area": "automacao",
+      "passos": [
+        {
+          "titulo": "Instale o Git",
+          "texto": "Os comandos são digitados no **terminal**, uma janela de texto que já vem no computador. No Windows e no Mac, procure por “Terminal”.",
+          "blocos": [
+            {
+              "tipo": "sistemas",
+              "itens": [
+                { "id": "windows", "nome": "Windows", "comandos": [{ "cmd": "winget install --id Git.Git -e --source winget", "diz": "Baixa e instala. Se preferir um instalador comum, pegue em [git-scm.com](https://git-scm.com/install/windows)." }] },
+                { "id": "mac", "nome": "Mac", "comandos": [{ "cmd": "xcode-select --install", "diz": "Instala as ferramentas da Apple, que já trazem o Git." }] },
+                { "id": "linux", "nome": "Linux", "comandos": [{ "cmd": "sudo apt-get install git", "diz": "No Ubuntu e no Debian." }, { "cmd": "sudo dnf install git", "diz": "No Fedora." }] }
+              ]
+            },
+            { "tipo": "comandos", "itens": [{ "cmd": "git --version", "diz": "Feche o terminal, abra de novo e rode este. Se aparecer um número de versão, deu certo." }] },
+            { "tipo": "nota", "titulo": "Prefere botões a comandos?", "texto": "O [GitHub Desktop](https://desktop.github.com) faz o mesmo com janelas e menus. As ideias dos próximos passos valem para ele também." }
+          ]
+        },
+        {
+          "titulo": "Diga ao Git quem você é",
+          "texto": "Só precisa fazer uma vez. Esses dados vão junto em cada commit.",
+          "blocos": [
+            {
+              "tipo": "comandos",
+              "itens": [
+                { "cmd": "git config --global user.name \"Seu Nome\"", "diz": "O nome que aparece no histórico." },
+                { "cmd": "git config --global user.email \"seu-endereco@users.noreply.github.com\"", "diz": "Use o endereço protegido que o GitHub mostra em **Settings**, **Emails**. Ele começa com um número." },
+                { "cmd": "git config --global init.defaultBranch main", "diz": "Faz os repositórios novos começarem em `main`, como no GitHub." }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Traga o repositório para o computador",
+          "texto": "Trazer uma cópia completa, com todo o histórico, se chama **clonar**. Na página do repositório, clique em **Code**, escolha **HTTPS** e copie o endereço.",
+          "blocos": [
+            {
+              "tipo": "comandos",
+              "itens": [
+                { "cmd": "git clone https://github.com/seu-usuario/meu-projeto.git", "diz": "Cria a pasta `meu-projeto` com tudo dentro." },
+                { "cmd": "cd meu-projeto", "diz": "Entra na pasta. Os próximos comandos só funcionam dentro dela." }
+              ]
+            },
+            {
+              "tipo": "extra",
+              "titulo": "Já tenho uma pasta pronta e quero publicar",
+              "texto": "Crie no GitHub um repositório vazio, sem ligar **Add README**. Depois, dentro da sua pasta:",
+              "comandos": [
+                { "cmd": "git init", "diz": "Liga o histórico nesta pasta." },
+                { "cmd": "git add .", "diz": "Prepara todos os arquivos." },
+                { "cmd": "git commit -m \"Primeira versão\"", "diz": "Grava a primeira foto." },
+                { "cmd": "git branch -M main", "diz": "Garante que o nome da linha principal seja `main`." },
+                { "cmd": "git remote add origin https://github.com/seu-usuario/meu-projeto.git", "diz": "Diz para onde enviar." },
+                { "cmd": "git push -u origin main", "diz": "Envia. Nas próximas vezes, basta `git push`." }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Aprenda o ciclo de todo dia",
+          "texto": "Mudou um arquivo? São sempre os mesmos quatro comandos: ver, preparar, gravar e enviar. Treine aqui, sem instalar nada.",
+          "blocos": [
+            { "tipo": "treino" },
+            {
+              "tipo": "comandos",
+              "itens": [
+                { "cmd": "git status", "diz": "Mostra o que mudou. Rode sempre que estiver em dúvida." },
+                { "cmd": "git add .", "diz": "Prepara todas as mudanças da pasta. Para escolher uma só, troque o ponto pelo nome do arquivo." },
+                { "cmd": "git commit -m \"Conta o que mudou\"", "diz": "Grava no histórico do seu computador." },
+                { "cmd": "git push", "diz": "Envia para o GitHub." }
+              ]
+            },
+            { "tipo": "nota", "titulo": "No primeiro envio, o GitHub pede para você entrar", "texto": "No Windows, abre uma janela para entrar na conta. No Mac e no Linux, instale o [GitHub CLI](https://cli.github.com) e rode `gh auth login` uma vez. E antes de cada `git add .`, olhe o `git status`: senha e documento pessoal não devem ir junto." }
+          ]
+        },
+        {
+          "titulo": "Traga o que mudou no GitHub",
+          "texto": "Se você mexeu pelo navegador, em outro computador, ou se alguém trabalha com você, sua cópia fica para trás. Faça disso um hábito antes de começar.",
+          "blocos": [
+            { "tipo": "comandos", "itens": [{ "cmd": "git pull", "diz": "Baixa as novidades e junta com o que você tem." }] }
+          ]
+        },
+        {
+          "titulo": "Teste ideias sem estragar nada",
+          "texto": "Uma **branch** é uma linha paralela do projeto. Você muda o que quiser nela, e a principal, `main`, continua intacta até você decidir juntar.",
+          "blocos": [
+            {
+              "tipo": "comandos",
+              "itens": [
+                { "cmd": "git switch -c minha-ideia", "diz": "Cria a branch e entra nela. Depois, mude e grave commits normalmente." },
+                { "cmd": "git switch main", "diz": "Volta para a principal." },
+                { "cmd": "git merge minha-ideia", "diz": "Junta a ideia na principal, se você gostou." },
+                { "cmd": "git branch -d minha-ideia", "diz": "Apaga a branch depois de juntar." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participar",
+      "nome": "Participar",
+      "frase": "Ajude um projeto que você usa.",
+      "area": "produtividade",
+      "passos": [
+        {
+          "titulo": "Relate um problema",
+          "texto": "É a ajuda mais simples e não pede código. Um bom relato poupa horas de quem mantém o projeto.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "Na página do projeto, abra **Issues** e procure se alguém já contou o mesmo problema.",
+                "Se não houver, clique em **New issue**.",
+                "Diga o que você fez, o que esperava e o que aconteceu. Inclua a versão do programa e do seu sistema.",
+                "Escreva em inglês, a não ser que o projeto seja brasileiro. Um tradutor resolve."
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Envie sua primeira melhoria",
+          "texto": "Você não pode mexer direto no projeto dos outros. Faz uma cópia sua, muda nela e pede para o dono aceitar. Esse pedido se chama **pull request**.",
+          "blocos": [
+            {
+              "tipo": "passos",
+              "itens": [
+                "Leia o arquivo **CONTRIBUTING.md**, se houver. Ele diz como o projeto prefere receber ajuda.",
+                "Clique em **Fork** e em **Create fork**. Agora há uma cópia na sua conta.",
+                "Clone a sua cópia e crie uma branch, como nos passos 10 e 13.",
+                "Mude, prepare e grave. Depois envie a branch com o comando abaixo."
+              ]
+            },
+            { "tipo": "comandos", "itens": [{ "cmd": "git push -u origin minha-ideia", "diz": "Envia a branch para a sua cópia no GitHub." }] },
+            {
+              "tipo": "passos",
+              "continua": 5,
+              "itens": [
+                "Volte à página do projeto original e clique em **Compare & pull request**.",
+                "Explique o que mudou e por quê, e confirme em **Create pull request**."
+              ]
+            },
+            { "tipo": "nota", "titulo": "Por onde começar", "texto": "Corrigir um erro de escrita ou traduzir a documentação para o português são ótimas primeiras contribuições." }
+          ]
+        }
+      ]
+    }
+  ],
+  "erros": [
+    { "titulo": "“fatal: not a git repository”", "texto": "Você está fora da pasta do projeto. Entre nela com `cd` e o nome da pasta, e tente de novo." },
+    { "titulo": "“Author identity unknown” ou “Please tell me who you are”", "texto": "O Git ainda não sabe seu nome. Faça o passo 9 e repita o commit." },
+    { "titulo": "“failed to push some refs”", "texto": "Há mudanças no GitHub que você ainda não tem. Rode `git pull`, resolva o que ele pedir e mande de novo com `git push`." },
+    { "titulo": "O Git não aceita minha senha", "texto": "Senha comum não funciona mais para enviar. No Windows, reinstale o Git atual, que abre a janela de entrada. No Mac e no Linux, use `gh auth login`, do GitHub CLI." },
+    { "titulo": "“Merge conflict”", "texto": "Duas pessoas mudaram o mesmo trecho e o Git quer que você escolha. Abra o arquivo e procure `<<<<<<<`. Fica o seu lado, depois `=======`, depois o outro lado, até `>>>>>>>`. Deixe o texto final como deve ser, apague as três linhas de marcação e rode `git add .` e `git commit -m \"Resolve conflito\"`." },
+    { "titulo": "O terminal abriu uma tela estranha e não sai", "texto": "Você gravou um commit sem recado e o Git abriu um editor de texto. Aperte Esc, digite `:q!` e tecle Enter. Depois repita com `git commit -m \"seu recado\"`." },
+    { "titulo": "Quero desfazer o que fiz", "texto": "Para tirar um arquivo da preparação, `git restore --staged arquivo`. Para jogar fora a mudança num arquivo, `git restore arquivo`: isso não tem volta. Para anular o último commit já enviado, `git revert HEAD`, que grava um novo commit desfazendo o anterior." },
+    { "titulo": "Publiquei uma senha sem querer", "texto": "Troque a senha ou cancele a chave agora, antes de qualquer outra coisa. Apagar o arquivo não resolve, porque ele continua no histórico e alguém pode já ter copiado." }
+  ],
+  "palavras": [
+    ["Repositório", "A pasta do projeto, com todo o histórico."],
+    ["Commit", "Uma mudança gravada, com um recado."],
+    ["Branch", "Uma linha paralela para testar sem mexer na principal."],
+    ["Main", "O nome mais comum da linha principal."],
+    ["Clone", "Uma cópia completa do repositório no seu computador."],
+    ["Push", "Enviar seus commits para o GitHub."],
+    ["Pull", "Trazer do GitHub o que mudou."],
+    ["Merge", "Juntar uma branch em outra."],
+    ["Fork", "Uma cópia do projeto de outra pessoa na sua conta."],
+    ["Pull request", "O pedido para o dono aceitar sua mudança."],
+    ["Issue", "Um relato de problema ou um pedido."],
+    ["Release", "Uma versão pronta para baixar."],
+    ["README", "A apresentação do projeto."],
+    ["Terminal", "A janela onde se digitam comandos."]
+  ]
+}
