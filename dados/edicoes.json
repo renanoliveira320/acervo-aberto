@@ -67,5 +67,86 @@
     "ganho": 2079
    }
   ]
+ },
+ {
+  "numero": 2,
+  "data": "2026-12-28",
+  "capa": {
+   "repo": "bitwarden/clients",
+   "nome": "Bitwarden",
+   "area": "seguranca"
+  },
+  "conhecer": [
+   "Anuken/Mindustry",
+   "jellyfin/jellyfin",
+   "evolution-foundation/evolution-api"
+  ],
+  "kit": "conteudo",
+  "alta": [
+   {
+    "repo": "Thysrael/Horizon",
+    "ganho": 4365
+   },
+   {
+    "repo": "google/GNM",
+    "ganho": 6797
+   },
+   {
+    "repo": "kalil0321/reverse-api-engineer",
+    "ganho": 7331
+   },
+   {
+    "repo": "Leonxlnx/cinetic",
+    "ganho": 8024
+   },
+   {
+    "repo": "deepseek-ai/3FS",
+    "ganho": 2004
+   },
+   {
+    "repo": "openhackai/OpenHack",
+    "ganho": 3707
+   },
+   {
+    "repo": "fastrepl/anarlog",
+    "ganho": 3474
+   },
+   {
+    "repo": "HKUDS/Vibe-Trading",
+    "ganho": 3217
+   },
+   {
+    "repo": "hacksider/Deep-Live-Cam",
+    "ganho": 2940
+   },
+   {
+    "repo": "mlflow/mlflow",
+    "ganho": 1320
+   },
+   {
+    "repo": "0x0funky/agent-sprite-forge",
+    "ganho": 1780
+   },
+   {
+    "repo": "Jakubantalik/transitions.dev",
+    "ganho": 1326
+   },
+   {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "ganho": 7935
+   },
+   {
+    "repo": "NVIDIA/garak",
+    "ganho": 2921
+   },
+   {
+    "repo": "Gamer92000/echo-dot-assist",
+    "ganho": 1523
+   },
+   {
+    "repo": "Ray-lea/Argus",
+    "ganho": 11111
+   }
+  ]
  }
 ]

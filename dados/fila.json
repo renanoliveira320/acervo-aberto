@@ -1,1 +1,62 @@
-[]
+[
+ {
+  "repo": "Thysrael/Horizon",
+  "ganho": 4365,
+  "descricao": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达"
+ },
+ {
+  "repo": "google/GNM",
+  "ganho": 6797,
+  "descricao": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head."
+ },
+ {
+  "repo": "kalil0321/reverse-api-engineer",
+  "ganho": 7331,
+  "descricao": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+ },
+ {
+  "repo": "openhackai/OpenHack",
+  "ganho": 3707,
+  "descricao": "The #1 Open Source Pentest Harness"
+ },
+ {
+  "repo": "HKUDS/Vibe-Trading",
+  "ganho": 3217,
+  "descricao": "\"Vibe-Trading: Your Personal Trading Agent\""
+ },
+ {
+  "repo": "hacksider/Deep-Live-Cam",
+  "ganho": 2940,
+  "descricao": "real time face swap and one-click video deepfake with only a single image"
+ },
+ {
+  "repo": "mlflow/mlflow",
+  "ganho": 1320,
+  "descricao": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data."
+ },
+ {
+  "repo": "0x0funky/agent-sprite-forge",
+  "ganho": 1780,
+  "descricao": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser."
+ },
+ {
+  "repo": "Jakubantalik/transitions.dev",
+  "ganho": 1326,
+  "descricao": "UI motion agent, a library of 66 crafted transitions, and skills that fit your workflow."
+ },
+ {
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "ganho": 7935,
+  "descricao": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+ },
+ {
+  "repo": "NVIDIA/garak",
+  "ganho": 2921,
+  "descricao": "the LLM vulnerability scanner"
+ },
+ {
+  "repo": "Gamer92000/echo-dot-assist",
+  "ganho": 1523,
+  "descricao": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud."
+ }
+]
